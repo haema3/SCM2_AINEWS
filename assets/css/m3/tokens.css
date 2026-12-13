@@ -1,3 +1,71 @@
-/* SCM2 AI News: discovery-first editorial design. */
-:root,[data-theme=light]{color-scheme:light;--font:'Pretendard Variable',Pretendard,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;--ink:#25232b;--muted:#625e6c;--subtle:#706a79;--paper:#fff;--surface:#f8f7fa;--border:#eeecf2;--accent:#6544c8;--accent-hover:#5132ad;--accent-soft:#f1ecfd;--lavender:#f2eefb;--shadow:0 10px 35px #29213f12;--shell:1200px}
-[data-theme=dark]{color-scheme:dark;--ink:#eeeaf6;--muted:#c2bccd;--subtle:#b2aabb;--paper:#18161e;--surface:#221f29;--border:#35303f;--accent:#b39aef;--accent-hover:#c8b5f7;--accent-soft:#302642;--lavender:#282134;--shadow:0 10px 35px #0003}
+@font-face {
+  font-family: Pretendard;
+  src: url("../../font/PretendardVariable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Lora;
+  src: url("../../font/lora-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Lora;
+  src: url("../../font/lora-latin-wght-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Open Sans";
+  src: url("../../font/open-sans-latin-standard-normal.woff2") format("woff2");
+  font-stretch: 75% 100%;
+  font-weight: 300 800;
+  font-display: swap;
+}
+:root{
+  --taste-ground:#fafafa;
+  --taste-ink:#2e2e2e;
+  --taste-ink-soft:#666666;
+  --taste-line:#272727;
+  --taste-muted:#b3b3b3;
+  --taste-serif:Lora,"Noto Serif KR",serif;
+  --taste-sans:"Open Sans","Noto Sans KR",sans-serif;
+  --taste-radius:5px;
+  --taste-ease:cubic-bezier(.4,0,.2,1);
+  --taste-blue:#4a88ba;
+  --taste-paper:#f2f0e9;
+  --taste-accent:#d4852c;
+}
+:root {
+  --font: "Open Sans", Pretendard, "Noto Sans KR", sans-serif;
+  --serif: var(--taste-serif);
+  --surface: var(--taste-ground);
+  --ink: var(--taste-ink);
+  --secondary: var(--taste-ink-soft);
+  --line:#d9d9d9;
+  --soft:#efefef;
+  --link:var(--ink);
+  --action:var(--ink);
+  --wash:var(--soft);
+  --radius:var(--taste-radius);
+  --shadow:none;
+  --raised:none;
+  --ease:var(--taste-ease);
+  --gutter:3.33vw;
+  --gap:3.33vw;
+  --head:108px;
+  color-scheme:light;
+}
+:root[data-theme=dark] {
+  color-scheme:dark;
+  --surface:var(--taste-ink);
+  --ink:var(--taste-ground);
+  --secondary:var(--taste-muted);
+  --line:#545454;
+  --soft:#393939;
+}
+@media(max-width:960px) {
+  :root { --gutter:24px; --head:53px }
+}

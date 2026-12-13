@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 176 176" aria-hidden="true">
+<defs>
+ <linearGradient id="glaze"><stop stop-color="#9e294f"/><stop offset=".12" stop-color="#df2950"/><stop offset=".52" stop-color="#fa4354"/><stop offset=".85" stop-color="#ff7370"/><stop offset="1" stop-color="#d72d41"/></linearGradient>
+ <linearGradient id="handle" x2=".1" y2="1"><stop stop-color="#ff9884"/><stop offset=".5" stop-color="#fa4552"/><stop offset="1" stop-color="#9f204d"/></linearGradient>
+ <linearGradient id="cocoa" x2=".2" y2="1"><stop stop-color="#512436"/><stop offset="1" stop-color="#ba7243"/></linearGradient>
+ <radialGradient id="cream" cx=".73" cy=".22" r=".79"><stop stop-color="white"/><stop offset=".55" stop-color="#fff7e7"/><stop offset="1" stop-color="#e6bdad"/></radialGradient>
+</defs>
+<g transform="rotate(9 88 88)">
+<path d="M113 83C170 48 172 134 111 127" stroke="url(#handle)" stroke-width="16" fill="none"/>
+<path d="M22 68Q21 149 52 152Q76 160 105 151Q132 145 132 68Z" fill="url(#glaze)"/>
+<ellipse cx="77" cy="68" rx="55" ry="19" fill="#ffaaa3"/><ellipse cx="77" cy="68" rx="50" ry="15" fill="url(#cocoa)"/>
+<path d="M100 61 121 16" stroke="#d4852c" stroke-width="12" stroke-linecap="round"/><path d="M98 61 119 16" stroke="#fff1ac" stroke-width="4" stroke-linecap="round"/>
+<g fill="url(#cream)"><ellipse cx="74" cy="62" rx="39" ry="15"/><ellipse cx="74" cy="48" rx="30" ry="15"/><path d="M53 39Q51 30 62 26T75 10Q103 34 86 40T53 39"/></g>
+<path d="M78 96 85 108 99 111 89 122 90 136 77 129 64 135 66 120 56 109 71 107Z" fill="#ffde69"/>
+</g></svg>

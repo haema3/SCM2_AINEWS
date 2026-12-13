@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 176 176" aria-hidden="true">
+<defs>
+ <radialGradient id="coat" cx=".67" cy=".2" r=".85"><stop stop-color="#747d9c"/><stop offset=".55" stop-color="#404264"/><stop offset="1" stop-color="#26213e"/></radialGradient>
+ <radialGradient id="snow" cx=".62" cy=".24" r=".8"><stop stop-color="#fff"/><stop offset=".57" stop-color="#f5f4f9"/><stop offset=".87" stop-color="#d7cfe4"/><stop offset="1" stop-color="#ad95c2"/></radialGradient>
+ <linearGradient id="feet" x2=".25" y2="1"><stop stop-color="#ffdf62"/><stop offset=".55" stop-color="#ff9d24"/><stop offset="1" stop-color="#e55531"/></linearGradient>
+ <radialGradient id="blue" cx=".64" cy=".18" r=".83"><stop stop-color="#86ecff"/><stop offset=".5" stop-color="#50aeff"/><stop offset="1" stop-color="#405cce"/></radialGradient>
+ <linearGradient id="knit" x2=".85" y2=".6"><stop stop-color="#ad164d"/><stop offset=".5" stop-color="#ff5051"/><stop offset=".83" stop-color="#ff7276"/><stop offset="1" stop-color="#e92e59"/></linearGradient>
+ <filter id="soft"><feGaussianBlur stdDeviation="2.5"/></filter>
+</defs>
+<g fill="url(#snow)"><circle cx="23" cy="63" r="8"/><circle cx="34" cy="29" r="4"/><circle cx="145" cy="48" r="6"/><circle cx="156" cy="90" r="4"/><circle cx="25" cy="136" r="5"/></g>
+<g transform="rotate(-7 88 88)">
+<g fill="url(#feet)"><ellipse cx="65" cy="153" rx="21" ry="9"/><ellipse cx="112" cy="153" rx="21" ry="9"/></g>
+<g fill="url(#coat)"><ellipse transform="rotate(35 42 109)" cx="42" cy="109" rx="12" ry="30"/><ellipse transform="rotate(-49 133 107)" cx="133" cy="107" rx="13" ry="28"/>
+<path d="M40 120Q42 38 88 31Q132 29 137 116Q139 155 89 155Q40 156 40 120Z"/></g>
+<ellipse cx="89" cy="119" rx="38" ry="34" fill="url(#snow)"/>
+<path d="M53 87q-13-22 5-33t30 3q16-17 31-3t5 33q-26 20-71 0" fill="url(#snow)"/>
+<ellipse cx="91" cy="102" rx="37" ry="9" filter="url(#soft)" fill="#60519c" opacity=".44"/>
+<rect x="97" y="97" width="20" height="38" rx="5" transform="rotate(-12 107 107)" fill="url(#blue)"/>
+<path d="M47 83Q85 98 131 83Q144 91 133 101Q92 117 46 101Q36 90 47 83" fill="url(#blue)"/>
+<g fill="#262338"><rect x="70" y="66" width="5" height="9" rx="2.5"/><rect x="104" y="66" width="5" height="9" rx="2.5"/></g>
+<path d="M80 77Q90 71 99 77Q95 86 88 86Q82 84 80 77" fill="url(#feet)"/>
+<g transform="rotate(13 86 40)"><path d="M44 48Q49 9 91 14Q132 17 132 54Z" fill="url(#knit)"/><circle cx="101" cy="15" r="12" fill="url(#snow)"/>
+<path d="M46 43Q84 33 131 45" fill="none" stroke="#903157" opacity=".5" stroke-width="16" filter="url(#soft)"/>
+<path d="M43 39Q86 30 133 41Q142 46 134 56Q87 46 43 55Q33 46 43 39" fill="url(#knit)"/></g></g>
+</svg>

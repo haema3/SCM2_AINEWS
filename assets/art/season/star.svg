@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 176 176">
+<defs><radialGradient id="gold" cx=".65" cy=".24" r=".78"><stop stop-color="#fff5a5"/><stop offset=".45" stop-color="#ffdf44"/><stop offset=".8" stop-color="#ffb72a"/><stop offset="1" stop-color="#f18531"/></radialGradient></defs>
+<g transform="rotate(14 88 88)"><path d="M75 22Q88 0 101 22L119 53 152 59Q174 64 158 82L132 108 136 143Q138 165 117 155L87 140 56 155Q34 163 38 140L43 108 18 82Q2 64 24 59L57 53Z" fill="url(#gold)"/>
+<path d="M65 83v8m46-8v8m-32 7q9 12 18 0" fill="none" stroke="#643822" stroke-width="6" stroke-linecap="round"/></g>
+</svg>

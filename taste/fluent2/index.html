@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taste · Fluent 2 홈페이지 디자인 연구</title>
+<style>
+:root { --canvas:#e9e9ec; --canvas-ink:#56565c; }
+:root {
+  --taste-ground:#fff;
+  --taste-ink:#242424;
+  --taste-ink-soft:#616161;
+  --taste-line:#e0e0e0;
+  --taste-accent:#af4e63;
+  --taste-wash:linear-gradient(#eeebf0 50%,#f4f8f9 100%);
+  --taste-sans:"Segoe UI","Open Sans","Noto Sans KR",system-ui,sans-serif;
+  --taste-radius:22px;
+  --taste-shadow:0 0 2px rgb(0 0 0 / 12%),0 2px 4px rgb(0 0 0 / 14%);
+  --taste-raised:0 0 2px rgb(0 0 0 / 12%),0 8px 16px rgb(0 0 0 / 14%);
+  --taste-ease:cubic-bezier(.33,0,.67,1);
+  --taste-spectrum:conic-gradient(#ee1f5d,#ffb700,#ff98cb,#ee1f5d);
+}
+</style>
+<script src="canvas.js"></script>
+</head>
+<body>
+<!--
+TASTE · Fluent 2 홈페이지
+Source: https://fluent2.microsoft.design/ · captured 2026-12-13 · 1440×900 and 390×844 CSS px
+source.png is the reference: not committed, remove it before sharing. Shown whole at 50%.
+Feels: 흰 여백과 큼직한 먹색 글자 사이로 유리의 빛이 번지고, 손을 대면 색이 드러난다.
+Rules:
+  - 기본 면 #fff, 제목 #242424, 설명 #616161, 동작 #af4e63. 다크 모드 면 #292929, 제목 #fff, 설명 #adadad, 동작 #db7488.
+  - 탐색 폭은 화면의 약 22%. 본문 최대 1024px, 카드 두 열 사이 32px. 모바일은 양옆 32px, 한 열에 카드를 하나씩 놓는다.
+  - 머리말 700 16/22 +0.16em. 히어로 문구 600 52/52 자간 -1.6px, 모바일 24/52. 유리는 오른쪽에서 제목 끝과 겹친다.
+  - 대형 링크 400 128/128, 모바일 15vw. 섹션 600 40/52, 카드 600 24/32, 설명 400 16/22. 모두 자간 0.
+  - 메뉴 8px, 버튼 12px, 카드 22px, 이미지 24px 반경. 그림자는 검정 0 0 2px 12%와 0 2px 4px 14%를 겹친다.
+  - 버튼 100ms cubic-bezier(.33,0,.67,1). 카드 위에서 3px 색 띠가 2250ms ease-in으로 회전하고 링크는 150ms 후 250ms 동안 나타난다.
+Swaps: 설치된 Segoe UI 사용. 없을 때 Open Sans 또는 시스템 글꼴, 한글 Noto Sans KR. 원본 로고 대신 높이 약 110px에 맞춘 새 글자와 직접 그린 유리 조형을 사용했다.
+Avoid: 전면을 덮는 고채도 색, 상시 노출되는 무지개 테두리, 모든 제목의 굵기를 같게 맞추는 것.
+-->
+<template id="source" data-x="0" data-y="0" data-name="Source · fluent2.microsoft.design · 1440 × 900" data-w="720">
+<style>:host{display:block;background:white}img{display:block;width:100%;aspect-ratio:8/5}</style>
+<img src="source.png" width="720" height="450" alt="비교용 원본 화면 · https://fluent2.microsoft.design/ · 1440 × 900">
+</template>
+
+<template id="palette" data-x="0" data-y="580" data-name="Palette · 두 테마의 첫 화면 색 분포" data-w="720">
+<style>
+:host{display:block;background:var(--taste-ground);color:var(--taste-ink);font:12px/16px var(--taste-sans)}
+section{padding:22px 28px 26px}h3{font:600 16px/22px var(--taste-sans);margin:0 0 12px}
+.strip{display:flex;height:68px;overflow:hidden;border-radius:8px;outline:1px solid #8883}
+.keys{display:grid;grid-template-columns:repeat(5,1fr);gap:14px 12px;margin-top:20px}
+.keys div{display:grid;grid-template-columns:24px 1fr;align-items:center;gap:3px 8px}
+.keys i{width:24px;height:20px;border-radius:4px;outline:1px solid #8884}
+span{grid-column:1/-1;color:var(--taste-ink-soft);font-variant-numeric:tabular-nums}
+b{font-weight:600}.Dark{background:#141414;color:white}.Dark span{color:#adadad}
+p{margin:0;padding:14px 28px;color:var(--taste-ink-soft)}
+</style>
+<section class="Light"><h3>Light</h3>
+  <div class="strip"><i style="background:#ffffff;flex:32.47" title="#ffffff · 32.47%"></i><i style="background:#eeebf0;flex:30.8" title="#eeebf0 · 30.8%"></i><i style="background:#f4f8f9;flex:8.22" title="#f4f8f9 · 8.22%"></i><i style="background:#ebebeb;flex:6.61" title="#ebebeb · 6.61%"></i><i style="background:#f5f5f5;flex:6.22" title="#f5f5f5 · 6.22%"></i><i style="background:#e0e0e0;flex:3.58" title="#e0e0e0 · 3.58%"></i><i style="background:#d2e8f2;flex:2.95" title="#d2e8f2 · 2.95%"></i><i style="background:#242424;flex:2.43" title="#242424 · 2.43%"></i><i style="background:#f4e8e1;flex:1.6" title="#f4e8e1 · 1.6%"></i><i style="background:#d1d1d1;flex:1.54" title="#d1d1d1 · 1.54%"></i><i style="background:#fac5d9;flex:1.03" title="#fac5d9 · 1.03%"></i><i style="background:#bdf2cc;flex:0.87" title="#bdf2cc · 0.87%"></i><i style="background:#b6d3ea;flex:0.7" title="#b6d3ea · 0.7%"></i><i style="background:#616161;flex:0.43" title="#616161 · 0.43%"></i><i style="background:#af4e63;flex:0.21" title="#af4e63 · 0.21%"></i><i style="background:#424242;flex:0.13" title="#424242 · 0.13%"></i><i style="background:#d430cc;flex:0.12" title="#d430cc · 0.12%"></i><i style="background:#1b1a19;flex:0.07" title="#1b1a19 · 0.07%"></i><i style="background:#000000;flex:0.02" title="#000000 · 0.02%"></i></div>
+  <div class="keys">
+    <div><i style="background:#ffffff"></i><b>#FFFFFF</b><span>기본 면·카드 · 32.47%</span></div>
+    <div><i style="background:#eeebf0"></i><b>#EEEBF0</b><span>히어로 상단 · 30.8%</span></div>
+    <div><i style="background:#f4f8f9"></i><b>#F4F8F9</b><span>히어로 하단 · 8.22%</span></div>
+    <div><i style="background:#ebebeb"></i><b>#EBEBEB</b><span>검색 키 · 6.61%</span></div>
+    <div><i style="background:#f5f5f5"></i><b>#F5F5F5</b><span>바닥글 · 6.22%</span></div>
+    <div><i style="background:#e0e0e0"></i><b>#E0E0E0</b><span>메뉴 경계 · 3.58%</span></div>
+    <div><i style="background:#d2e8f2"></i><b>#D2E8F2</b><span>푸른 빛 · 2.95%</span></div>
+    <div><i style="background:#242424"></i><b>#242424</b><span>제목·버튼 · 2.43%</span></div>
+    <div><i style="background:#f4e8e1"></i><b>#F4E8E1</b><span>살구빛 · 1.6%</span></div>
+    <div><i style="background:#d1d1d1"></i><b>#D1D1D1</b><span>입력선 · 1.54%</span></div>
+    <div><i style="background:#fac5d9"></i><b>#FAC5D9</b><span>유리 반사 · 1.03%</span></div>
+    <div><i style="background:#bdf2cc"></i><b>#BDF2CC</b><span>유리 굴절 · 0.87%</span></div>
+    <div><i style="background:#b6d3ea"></i><b>#B6D3EA</b><span>유리 상단 · 0.7%</span></div>
+    <div><i style="background:#616161"></i><b>#616161</b><span>설명 · 0.43%</span></div>
+    <div><i style="background:#af4e63"></i><b>#AF4E63</b><span>동작 링크 · 0.21%</span></div>
+    <div><i style="background:#424242"></i><b>#424242</b><span>보조 글자 · 0.13%</span></div>
+    <div><i style="background:#d430cc"></i><b>#D430CC</b><span>강조 단어 · 0.12%</span></div>
+    <div><i style="background:#1b1a19"></i><b>#1B1A19</b><span>탐색 항목 · 0.07%</span></div>
+    <div><i style="background:#000000"></i><b>#000000</b><span>스위치 · 0.02%</span></div>
+  </div></section>
+<section class="Dark"><h3>Dark</h3>
+  <div class="strip"><i style="background:#1f1f1f;flex:40.44" title="#1f1f1f · 40.44%"></i><i style="background:#141414;flex:33.53" title="#141414 · 33.53%"></i><i style="background:#292929;flex:11.44" title="#292929 · 11.44%"></i><i style="background:#192832;flex:3.62" title="#192832 · 3.62%"></i><i style="background:#3d3d3d;flex:2.73" title="#3d3d3d · 2.73%"></i><i style="background:#dbdbdb;flex:2.29" title="#dbdbdb · 2.29%"></i><i style="background:#251d1d;flex:2.05" title="#251d1d · 2.05%"></i><i style="background:#705bb8;flex:1.04" title="#705bb8 · 1.04%"></i><i style="background:#67c9d1;flex:0.91" title="#67c9d1 · 0.91%"></i><i style="background:#adadad;flex:0.9" title="#adadad · 0.9%"></i><i style="background:#ffffff;flex:0.74" title="#ffffff · 0.74%"></i><i style="background:#db7488;flex:0.31" title="#db7488 · 0.31%"></i></div>
+  <div class="keys">
+    <div><i style="background:#1f1f1f"></i><b>#1F1F1F</b><span>히어로 상단 · 40.44%</span></div>
+    <div><i style="background:#141414"></i><b>#141414</b><span>탐색 배경 · 33.53%</span></div>
+    <div><i style="background:#292929"></i><b>#292929</b><span>카드 · 11.44%</span></div>
+    <div><i style="background:#192832"></i><b>#192832</b><span>푸른 빛 · 3.62%</span></div>
+    <div><i style="background:#3d3d3d"></i><b>#3D3D3D</b><span>구분선 · 2.73%</span></div>
+    <div><i style="background:#dbdbdb"></i><b>#DBDBDB</b><span>표시 문자 · 2.29%</span></div>
+    <div><i style="background:#251d1d"></i><b>#251D1D</b><span>붉은 빛 · 2.05%</span></div>
+    <div><i style="background:#705bb8"></i><b>#705BB8</b><span>유리 반사 · 1.04%</span></div>
+    <div><i style="background:#67c9d1"></i><b>#67C9D1</b><span>유리 굴절 · 0.91%</span></div>
+    <div><i style="background:#adadad"></i><b>#ADADAD</b><span>설명 · 0.9%</span></div>
+    <div><i style="background:#ffffff"></i><b>#FFFFFF</b><span>제목·버튼 · 0.74%</span></div>
+    <div><i style="background:#db7488"></i><b>#DB7488</b><span>동작 링크 · 0.31%</span></div>
+  </div></section>
+<p>1440 × 900 첫 화면의 픽셀을 가까운 대표색으로 묶은 비율입니다. 유리와 배경의 중간색은 근삿값입니다.</p>
+</template>
+
+<template id="fonts" data-x="1946" data-y="0" data-name="Fonts · Segoe UI와 한글 조합" data-w="720">
+<style>
+:host{display:block;background:var(--taste-ground);color:var(--taste-ink);font:14px/20px var(--taste-sans);padding:28px}
+header,section{display:flex;align-items:center;justify-content:space-between}
+header{margin:16px 0 28px}strong{font:600 118px/1 var(--taste-sans)}
+div{font-size:22px;line-height:30px}h3{margin:0;font:600 24px/32px var(--taste-sans)}
+section{font-size:22px;line-height:32px;padding:10px 0;border-top:1px solid var(--taste-line)}
+span,footer{font:400 12px/16px var(--taste-sans);color:var(--taste-ink-soft)}footer{margin-top:18px}
+</style>
+<h3>Segoe UI</h3>
+<header><strong>Aa</strong><div>ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 &amp; ! ? →</div></header>
+<section>Reading room<span>400 · 본문과 대형 링크</span></section>
+<section style="font-weight:600">Project library<span>600 · 제목과 메뉴</span></section>
+<section style="font-weight:700">FROM THE DESK<span>700 · 영문 머리말</span></section>
+<section style="font-weight:900">Studio journal<span>900 · 설치 글꼴 견본</span></section>
+<footer>Windows에 설치된 글꼴을 사용합니다. 대체 서체는 Open Sans와 시스템 기본 글꼴입니다.<br>한글 예시에는 Noto Sans KR을 사용합니다. 원본의 큰 워드마크는 이미지입니다.</footer>
+</template>
+
+<template id="type-scale" data-x="1946" data-y="645" data-name="Type scale · 데스크톱과 모바일" data-w="720">
+<style>
+:host{display:block;background:var(--taste-ground);color:var(--taste-ink);font-family:var(--taste-sans);padding:18px 28px}
+div{display:flex;align-items:center;justify-content:space-between;padding:9px 0}
+div+div{border-top:1px solid #f0f0f0}
+small{font:400 12px/16px var(--taste-sans);color:var(--taste-ink-soft);font-variant-numeric:tabular-nums}
+</style>
+<div><span style="font:400 128px/128px var(--taste-sans);letter-spacing:0">Index</span><small>대형 링크 · 400 · 128/128 · 0</small></div>
+<div><span style="font:400 58.5px/58.5px var(--taste-sans);letter-spacing:0">Explore</span><small>모바일 링크 · 400 · 58.5/58.5 · 0</small></div>
+<div><span style="font:600 52px/52px var(--taste-sans);letter-spacing:-1.6px">A closer look</span><small>히어로 · 600 · 52/52 · -1.6px</small></div>
+<div><span style="font:600 40px/52px var(--taste-sans);letter-spacing:0">Field notes</span><small>섹션 · 600 · 40/52 · 0</small></div>
+<div><span style="font:600 24px/52px var(--taste-sans);letter-spacing:-1.6px">A fresh perspective</span><small>모바일 히어로 · 600 · 24/52 · -1.6px</small></div>
+<div><span style="font:600 24px/32px var(--taste-sans);letter-spacing:0">Patterns in practice</span><small>카드 제목 · 600 · 24/32 · 0</small></div>
+<div><span style="font:700 16px/22px var(--taste-sans);letter-spacing:0.16em">IN THE STUDIO</span><small>머리말 · 700 · 16/22 · 0.16em</small></div>
+<div><span style="font:600 16px/24px var(--taste-sans);letter-spacing:0">Meet the editors</span><small>바닥글 링크 · 600 · 16/24 · 0</small></div>
+<div><span style="font:600 16px/22px var(--taste-sans);letter-spacing:0">Tools for writers</span><small>도구 제목 · 600 · 16/22 · 0</small></div>
+<div><span style="font:400 16px/22px var(--taste-sans);letter-spacing:0">Choose a collection to explore.</span><small>카드 설명 · 400 · 16/22 · 0</small></div>
+<div><span style="font:600 14px/20px var(--taste-sans);letter-spacing:0">Save a copy</span><small>버튼 · 600 · 14/20 · 0</small></div>
+<div><span style="font:600 14px/19px var(--taste-sans);letter-spacing:0">Member area</span><small>메뉴 링크 · 600 · 14/19 · 0</small></div>
+<div><span style="font:600 14px/16.1px var(--taste-sans);letter-spacing:0">Topic guide</span><small>메뉴 버튼 · 600 · 14/16.1 · 0</small></div>
+<div><span style="font:400 14px/20px var(--taste-sans);letter-spacing:0">Pick up where you left off.</span><small>본문 · 400 · 14/20 · 0</small></div>
+<div><span style="font:400 14px/19px var(--taste-sans);letter-spacing:0">Reading history</span><small>하위 메뉴 · 400 · 14/19 · 0</small></div>
+<div><span style="font:400 12px/16px var(--taste-sans);letter-spacing:0">Publication credits</span><small>각주 · 400 · 12/16 · 0</small></div>
+<div><span style="font:600 10px/14px var(--taste-sans);letter-spacing:0">Find</span><small>검색 키 · 600 · 10/14 · 0</small></div>
+</template>
+
+<template id="signature" data-x="812" data-y="0" data-name="Signature · 유리판과 바뀌는 한 단어" data-w="960">
+<style>
+:host{display:block;background:var(--taste-wash);color:var(--taste-ink);font-family:var(--taste-sans)}
+.scene{position:relative;height:500px;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse 30% 24% at 69% 81%,white 15%,transparent),radial-gradient(ellipse at 74% 102%,#d2e8f296,transparent 38%),radial-gradient(ellipse at 40% 110%,#f4e8e1,transparent 40%),#eeebf0}
+svg{position:absolute;inset:0;z-index:-1;width:100%;height:100%}
+header{padding:129px 0 0 48px;font:700 16px/22px var(--taste-sans);letter-spacing:.16em}
+h1{font:700 146px/146px var(--taste-sans);letter-spacing:-.035em;margin:1px 0 15px 44px}
+.tag{display:flex;align-items:center;gap:9px;margin-left:48px;height:68px;font:600 52px/52px var(--taste-sans);letter-spacing:-1.6px}
+.words{position:relative;width:152px;height:54px;transition:width 250ms ease-in-out}
+.words span{position:absolute;left:50%;top:50%;translate:-50% -50%;font:400 39px/48px var(--taste-sans);letter-spacing:0;opacity:0;white-space:nowrap;transition:opacity 250ms ease-in-out,top 250ms ease-in-out}
+.words span.on{opacity:1;top:54%}
+.words .frame{border:3px solid;color:#8861cf;padding:0 12px}
+.frame i{position:absolute;background:white;border:3px solid;width:5px;height:5px}
+.frame i:nth-child(1){top:-7px;left:-7px}.frame i:nth-child(2){top:-7px;right:-7px}
+.frame i:nth-child(3){bottom:-7px;left:-7px}.frame i:nth-child(4){bottom:-7px;right:-7px}
+.words .code{font:400 38px/48px Consolas,monospace;letter-spacing:-2px;color:#cc34c9}
+.words .hand{font:400 italic 39px/48px "Segoe Print",cursive;color:#3675cb;text-decoration:underline;text-underline-offset:5px}
+button{position:absolute;bottom:20px;right:24px;border:0;border-radius:8px;color:inherit;background:#ffffffb3;font:600 14px/20px var(--taste-sans);padding:6px 14px;cursor:pointer}
+button:hover{background:white}button:active{background:#e0e0e0}button:focus-visible{outline:2px solid}
+@media(prefers-reduced-motion:reduce){.words,.words span{transition:none}button{display:none}}
+</style>
+<div class="scene">
+<svg viewBox="0 0 960 500" aria-hidden="true">
+<defs>
+ <linearGradient id="pane" x2="1" y2="1"><stop stop-color="#ffffff" stop-opacity="0"/><stop offset=".44" stop-color="#bbb8c1" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+ <linearGradient id="glint"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".33" stop-color="#fff"/><stop offset=".48" stop-color="#a69eaf"/><stop offset=".68" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+ <linearGradient id="rim"><stop stop-color="#8aadc3"/><stop offset=".14" stop-color="#f8daab"/><stop offset=".32" stop-color="#c2fafa"/><stop offset=".48" stop-color="#97acce"/><stop offset=".52" stop-color="#fbf4ff"/><stop offset=".63" stop-color="#bfabe2"/><stop offset=".83" stop-color="#fff3da"/><stop offset="1" stop-color="#9edaee"/></linearGradient>
+ <linearGradient id="edge" x2=".9" y2=".4"><stop stop-color="#fcf5fb"/><stop offset=".27" stop-color="#fff" stop-opacity=".15"/><stop offset=".55" stop-color="#6967ac" stop-opacity=".6"/><stop offset=".8" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#ffd5b0"/></linearGradient>
+ <radialGradient id="aqua" cx=".48" cy="1" r=".93"><stop stop-color="#5686bc"/><stop offset=".21" stop-color="#9aabc3"/><stop offset=".41" stop-color="#b6cec1"/><stop offset=".55" stop-color="#b8d6e8"/><stop offset=".83" stop-color="#c2dcf0"/><stop offset="1" stop-color="#fff4ed"/></radialGradient>
+ <radialGradient id="coral" cx=".21" cy=".37" r=".89"><stop stop-color="#ff5940"/><stop offset=".19" stop-color="#ff99a5"/><stop offset=".48" stop-color="#ff9bcf"/><stop offset=".77" stop-color="#e0c4e4"/><stop offset="1" stop-color="#b7e7ff"/></radialGradient>
+ <radialGradient id="mint" cx=".2" cy=".48" r=".79"><stop stop-color="#fff7a2"/><stop offset=".24" stop-color="#cef19e"/><stop offset=".55" stop-color="#ace6ce"/><stop offset=".86" stop-color="#b3f9f5"/><stop offset="1" stop-color="#d5ceff"/></radialGradient>
+ <linearGradient id="facet" x2=".85" y2="1"><stop stop-color="#fff" stop-opacity=".8"/><stop offset=".43" stop-color="#fff" stop-opacity=".1"/><stop offset=".72" stop-color="#69538b" stop-opacity=".19"/><stop offset="1" stop-color="white" stop-opacity=".6"/></linearGradient>
+ <filter id="blur"><feGaussianBlur stdDeviation="16"/></filter>
+ <filter id="diffuse"><feGaussianBlur stdDeviation="4"/></filter>
+ <filter id="frost"><feTurbulence type="fractalNoise" baseFrequency=".54" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+ <path id="top" d="M-129 0 0-79 129 0 0 79Z"/>
+ <g id="bevel">
+  <path d="M-129 0 0 79 129 0v13L0 92-129 13Z" fill="url(#rim)" opacity=".83"/>
+  <path d="M-129 0 0 79v13L-129 13Z" fill="url(#edge)"/>
+  <path d="M0 79 129 0v13L0 92Z" fill="currentColor" opacity=".27"/>
+  <path d="M-129 0 0 79 129 0M0 79v13M-129 11 0 90 129 11" fill="none" stroke="url(#glint)" stroke-width="1.8"/>
+  <path d="M-124 3v11m6-7v10m15-1v11m9-6v11m189-11v10m6-14v10m17-20v11" stroke="#fff" stroke-width="3" opacity=".48"/>
+  <use href="#top" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".65"/>
+  <path d="M0-79 0 79-129 0Z" fill="url(#facet)" opacity=".6"/>
+  <path d="M0-77 27-60 108 8 80 27Z M-1-76-27-60-94 16-108 10Z M0-77-7 73 4 76Z" fill="white" opacity=".18" filter="url(#diffuse)"/>
+  <path d="M0-78V78M-126 0 0-77 126 0" fill="none" stroke="url(#rim)" stroke-width="2"/>
+  <path d="M-120 4 0 77 120 4" fill="none" stroke="white" opacity=".7"/>
+ </g>
+</defs>
+<path d="M172-32 1010 485V-40Z" fill="url(#pane)"/>
+<g fill="none" stroke="url(#glint)">
+ <path d="M190-30 979 456M381 86 605-42" stroke-width="3"/>
+ <path d="M402 99 663-51M441 119 760-62M445 122 984 451" stroke-width="1.6"/>
+ <path d="M312 145 905 512M326 144 919 511" stroke-width="6" opacity=".7"/>
+</g>
+<ellipse cx="681" cy="402" rx="154" ry="56" fill="white" filter="url(#blur)"/>
+<g transform="translate(653 372)" filter="url(#blur)">
+ <use href="#top" fill="#cab8ed" opacity=".58"/>
+ <path d="M-125-26 109 85 196 66 0 0" fill="#affff2"/>
+ <path d="M-133-42 22 62 66 53 0 20" fill="#fff2a5"/>
+</g>
+<g transform="translate(642 329)" color="#66baac">
+ <use href="#top" fill="url(#mint)" opacity=".83"/><use href="#bevel"/>
+ <path d="M-124 2 0 78 120 4" stroke="#2edcba" stroke-width="2" fill="none" opacity=".6"/>
+</g>
+<g transform="translate(673 224)" color="#dd6692">
+ <use href="#top" fill="url(#coral)" opacity=".88"/><use href="#bevel"/>
+ <path d="M-124 0 0 78 118 6" stroke="#e65382" stroke-width="2" fill="none" opacity=".65"/>
+</g>
+<g transform="translate(701 119)" color="#6889bc">
+ <use href="#top" fill="url(#aqua)" opacity=".94"/><use href="#bevel"/>
+ <path d="M-127 0 0 78 126 1" stroke="#477fbc" stroke-width="1.4" fill="none"/>
+</g>
+<rect x="440" width="415" height="434" filter="url(#frost)" opacity=".045"/>
+</svg>
+<header>INTRODUCING</header>
+<h1>Studio 8</h1>
+<div class="tag" aria-label="Give stories form">Give
+ <div class="words" aria-hidden="true"><span class="frame on">stories<i></i><i></i><i></i><i></i></span><span class="code">{code}</span><span class="hand">dreams</span></div>
+ form</div>
+<button type="button" aria-label="문구 전환 일시 정지">Pause</button>
+</div>
+</template>
+<script>
+taste.setup('signature',root=>{
+ const list=root.querySelector('.words'),words=[...list.children],button=root.querySelector('button')
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+ let timer, index=0, paused=false
+ function select(n){
+   index=n
+   words.forEach((el,i)=>el.classList.toggle('on',i===n))
+   list.style.width=words[n].offsetWidth+12+'px'
+ }
+ function play(){
+   clearInterval(timer)
+   if(reduced.matches)select(0)
+   else if(!paused)timer=setInterval(()=>select((index+1)%words.length),2500)
+   button.textContent=paused?'Play':'Pause'
+   button.setAttribute('aria-label',paused?'문구 전환 재생':'문구 전환 일시 정지')
+ }
+ button.onclick=()=>{paused=!paused;play()}
+ reduced.addEventListener('change',play)
+ select(0);play()
+ return ()=>{clearInterval(timer);reduced.removeEventListener('change',play)}
+})
+</script>
+
+<template id="actions" data-x="2758" data-y="0" data-name="Button · 기본, 호버, 누름, 키보드 포커스" data-w="600">
+<style>
+:host{display:flex;align-items:center;justify-content:center;gap:14px;background:var(--taste-wash);padding:36px 0}
+button{display:flex;align-items:center;gap:10px;border:1px solid transparent;border-radius:12px;padding:5px 12px;color:white;background:var(--taste-ink);font:600 14px/20px var(--taste-sans);cursor:pointer;transition:background-color 100ms var(--taste-ease)}
+i{width:10px;height:10px;transform:rotate(45deg);border-radius:3px 1px;background:conic-gradient(#f39764,#fcce44,#6aceb5,#6981f8,#f39764)}
+button:hover,.hover{background:#424242}button:active,.down,button[aria-pressed=true]{background:var(--taste-ink-soft)}
+button:focus-visible,.focus{outline:2px solid #000;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+</style>
+<button class="" type="button" aria-pressed="false"><i></i>Follow topic</button>
+<button class="hover" type="button" aria-pressed="false"><i></i>Follow topic</button>
+<button class="down" type="button" aria-pressed="false"><i></i>Follow topic</button>
+<button class="focus" type="button" aria-pressed="false"><i></i>Follow topic</button>
+</template>
+<script>
+taste.setup('actions',root=>root.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  const on=b.getAttribute('aria-pressed')!=='true'
+  b.setAttribute('aria-pressed',on)
+  b.lastChild.textContent=on?'Following':'Follow topic'
+}))
+</script>
+
+<template id="navigation" data-x="1464" data-y="630" data-name="Navigation · 접기와 선택" data-w="320">
+<style>
+:host{display:block;background:var(--taste-ground);color:#1b1a19;font:14px/19px var(--taste-sans)}
+nav{box-sizing:border-box;padding:12px 28px 12px 32px;border-right:1px solid var(--taste-line);min-height:320px}
+section{padding:9px 0 10px;border-bottom:1px solid #f0f0f0}
+button{cursor:pointer;display:flex;align-items:center;position:relative;color:inherit;border:none;background:none;font:600 14px/16.1px var(--taste-sans);text-align:left;width:100%;height:32px;padding:0 8px 0 36px;border-radius:8px;transition:box-shadow .1s ease}
+button:before{content:"";position:absolute;left:14px;width:6px;height:6px;border:solid #444;border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .3s cubic-bezier(.4,0,.2,1)}
+button[aria-expanded=true]:before{transform:rotate(45deg)}
+button:hover,.over{background:#fae9ec}button:active{background:#f3d5dc}
+button:focus-visible{outline:2px solid black}
+button[aria-expanded=false]+div{display:none}
+div button{font:400 14px/19px var(--taste-sans);color:#484644;margin-top:4px}
+div button:before{display:none}
+div button[aria-current=true]{box-shadow:inset 0 0 0 1px var(--taste-accent);font-weight:600;color:var(--taste-accent)}
+div button[aria-current=true]:before{display:block;width:11px;height:10px;border:1px solid;border-radius:2px;transform:none;background:linear-gradient(90deg,transparent 45%,currentColor 45% 55%,transparent 55%)}
+@media(prefers-reduced-motion:reduce){button,button:before{transition:none}}
+</style>
+<nav aria-label="Library">
+<section><button aria-expanded="false" class="">Start here</button><div><button aria-current="false">Introduction</button><button>First project</button></div></section>
+<section><button aria-expanded="false" class="over">Visual foundations</button><div><button aria-current="false">Color studies</button><button>Materials</button></div></section>
+<section><button aria-expanded="false" class="">Interaction patterns</button><div><button aria-current="false">Gestures</button><button>Wayfinding</button></div></section>
+<section><button aria-expanded="true" class="">Collections</button><div><button aria-current="true">Research</button><button>Interviews</button></div></section>
+</nav>
+</template>
+<script>
+taste.setup('navigation',root=>{
+ root.querySelector('nav').onpointerover=()=>root.querySelector('.over')?.classList.remove('over')
+ root.querySelectorAll('section>button').forEach(b=>b.onclick=()=>{
+   let expand=b.getAttribute('aria-expanded')==='false'
+   root.querySelectorAll('section>button').forEach(e=>e.setAttribute('aria-expanded',e===b&&expand))
+ })
+ root.querySelectorAll('div button').forEach(b=>b.onclick=()=>{
+   root.querySelectorAll('div button').forEach(e=>e.setAttribute('aria-current',e===b))
+ })
+})
+</script>
+
+<template id="theme" data-x="2758" data-y="598" data-name="Switch · 라이트와 다크" data-w="600">
+<style>
+:host{display:block;background:var(--taste-ground);font:14px/20px var(--taste-sans)}
+section{display:flex;align-items:center;justify-content:space-between;padding:24px 32px;background:#eeebf0;color:#000}
+section.dark{background:#1f1f1f;color:#fff}
+button{color:inherit;display:flex;align-items:center;cursor:pointer;background:none;border:none;padding:0;font:inherit;gap:8px;border-radius:6px}
+button:focus-visible{outline:2px solid;outline-offset:4px}
+.track{width:30px;height:18px;border:2px solid;box-sizing:border-box;border-radius:20px;display:flex;align-items:center}
+.track:before{content:"";width:9px;height:9px;background:currentColor;border-radius:20px;margin-left:3px;transition:transform .3s ease-in}
+.dark .track:before{transform:translateX(12px);box-shadow:inset 3px 0 white;background:#1f1f1f}
+kbd{font:600 10px/14px var(--taste-sans);border-radius:6px;padding:3px 6px;background:#ebebeb;color:var(--taste-ink-soft)}
+.dark kbd{background:#333;color:#adadad}
+b{display:inline-block;border:1px solid #61616160;border-radius:4px;line-height:12px;margin-left:5px;padding:0 3px}
+svg{transition:color .1s ease}
+button:hover svg,button:hover .track{color:var(--taste-accent)}button:active{opacity:.7}
+input{box-sizing:border-box;width:152px;font:14px/20px var(--taste-sans);color:inherit;background:transparent;border:1px solid;border-radius:6px;padding:3px 8px}
+input:focus-visible{outline:2px solid var(--taste-accent);outline-offset:2px}
+[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){.track:before,svg{transition:none}}
+</style>
+<section class=""><button aria-label="Find in library" aria-expanded="false"><kbd>Find <b>/</b></kbd><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="7" cy="7" r="6.3"/><path d="m11.5 11.5 6 6"/></svg></button><input type="search" aria-label="Find" placeholder="Find" hidden><button role="switch" aria-checked="false">Dark mode <i class="track"></i></button></section>
+<section class="dark"><button aria-label="Find in library" aria-expanded="false"><kbd>Find <b>/</b></kbd><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="7" cy="7" r="6.3"/><path d="m11.5 11.5 6 6"/></svg></button><input type="search" aria-label="Find" placeholder="Find" hidden><button role="switch" aria-checked="true">Dark mode <i class="track"></i></button></section>
+</template>
+<script>
+taste.setup('theme',root=>root.querySelectorAll('section').forEach(row=>{
+ const [search,mode]=row.querySelectorAll('button'),input=row.querySelector('input')
+ mode.onclick=()=>mode.setAttribute('aria-checked',row.classList.toggle('dark'))
+ search.onclick=()=>{
+   input.hidden=!input.hidden
+   search.setAttribute('aria-expanded',!input.hidden)
+   if(!input.hidden)input.focus()
+ }
+ row.onkeydown=e=>{
+   if(e.key==='Escape'&&!input.hidden){search.click();search.focus()}
+   if(e.key==='/'&&input.hidden){e.preventDefault();search.click()}
+ }
+}))
+</script>
+
+<template id="depth" data-x="0" data-y="1437" data-name="Surface · 모서리와 그림자" data-w="720">
+<style>
+:host{display:flex;align-items:center;justify-content:center;gap:32px;padding:36px 0;background:linear-gradient(115deg,#f4e8e1,#eeebf0,#d2e8f2)}
+i{display:block;width:128px;height:88px;background:var(--taste-ground)}
+i:first-of-type{border-radius:8px;box-shadow:inset 0 0 0 1px var(--taste-line)}
+i:nth-of-type(2){border-radius:12px;box-shadow:var(--taste-shadow)}
+i:nth-of-type(3){border-radius:var(--taste-radius);box-shadow:0 0 2px #0000001f,0 4px 8px rgb(0 0 0 / 14%)}
+i:nth-of-type(4){border-radius:24px;box-shadow:var(--taste-raised)}
+</style>
+<i></i><i></i><i></i><i></i>
+</template>
+<template id="tiles" data-x="812" data-y="630" data-name="Card · 기본과 호버, 회전하는 테두리" data-w="560">
+<style>
+:host{display:grid;gap:32px;padding:32px;background:radial-gradient(ellipse at 68% 122%,#d2e8f2,transparent 62%),radial-gradient(ellipse at 25% 100%,#f4e8e1,transparent 65%),var(--taste-wash);color:var(--taste-ink)}
+button{position:relative;display:flex;align-items:center;gap:34px;width:496px;height:152px;background:var(--taste-ground);color:inherit;border:none;padding:32px;text-align:left;border-radius:var(--taste-radius);cursor:pointer;box-shadow:var(--taste-shadow),inset 0 0 0 2px transparent;transition:box-shadow .3s ease-in-out}
+button::after{content:"";position:absolute;inset:0;border-radius:inherit;border:3px solid transparent;mask:linear-gradient(white 0 0) padding-box exclude,linear-gradient(white 0 0);background:conic-gradient(from var(--rim-angle,0deg),#ee1f5d,#ffb700,#ff98cb,#ee1f5d) border-box;opacity:0;transition:opacity .25s ease-in-out}
+button:is(:hover,:focus-visible,[aria-pressed=true]){box-shadow:var(--taste-raised),inset 0 0 0 5px #fafafa}
+button:is(:hover,:focus-visible,[aria-pressed=true])::after{opacity:1;animation:rotate-rim 2250ms ease-in infinite}
+@keyframes rotate-rim{to{--rim-angle:360deg}}
+button:active{box-shadow:var(--taste-shadow)}button:focus-visible{outline:2px solid;outline-offset:3px}
+.copy{display:block;position:relative;transform:translateY(-3px);transition:transform .25s ease-in-out;font:400 16px/22px var(--taste-sans);color:var(--taste-ink-soft)}
+strong{display:block;font:600 24px/32px var(--taste-sans);color:var(--taste-ink);margin-bottom:6px}
+em{display:block;position:absolute;color:var(--taste-accent);font-style:normal;opacity:0;transition:opacity .25s ease-in-out .15s}
+button:is(:hover,:focus-visible,[aria-pressed=true]) .copy{transform:translateY(-9px)}
+button:is(:hover,:focus-visible,[aria-pressed=true]) em{opacity:1}
+.icon{width:88px;height:88px;position:relative;flex:none;display:grid;place-items:center}
+.icon:before{content:"";width:74px;height:74px;border-radius:10px;background:radial-gradient(ellipse at 15% 100%,#dcfdff,transparent 60%),#e9e9e9}
+.icon i{position:absolute;display:block;box-shadow:inset 1px 2px 3px #fff9,inset -2px -3px 5px #42207945,0 3px 4px #4d36512b}
+.layers i{width:42px;height:42px;transform:scaleY(.64) rotate(45deg);border-radius:8px;background:linear-gradient(140deg,#4851ed,#48bafa 50%,#88ffef);top:38px}
+.layers i+i{top:24px;background:linear-gradient(140deg,#fa603a,#ee75bd 70%,#8c36ed)}
+.layers i:last-child{top:10px;background:linear-gradient(140deg,#ff9c32,#ffe75e 58%,#fff7c6)}
+.audio i{width:10px;border-radius:8px;height:24px;left:17px;background:linear-gradient(115deg,#b6eefe,#16bafa 48%,#1373cf)}
+.audio i:nth-child(2){left:32px;height:54px}.audio i:nth-child(3){left:47px;height:38px;background:linear-gradient(120deg,#e0fb75,#90d73c 58%,#6baa31)}.audio i:last-child{left:62px;height:20px}
+@media(prefers-reduced-motion:reduce){button,button:after,.copy,em{transition:none;animation:none!important}}
+</style>
+<button aria-pressed="false"><span class="icon layers"><i></i><i></i><i></i></span><span class="copy"><strong>Layers</strong>Build a palette from light and shade<em>Explore layers →</em></span></button>
+<button aria-pressed="true"><span class="icon audio"><i></i><i></i><i></i><i></i></span><span class="copy"><strong>Sound</strong>Listen to a collection of short cues<em>Browse sounds →</em></span></button>
+</template>
+<script>
+if(window.CSS?.registerProperty) CSS.registerProperty({name:'--rim-angle',syntax:'<angle>',inherits:false,initialValue:'0deg'})
+taste.setup('tiles',root=>{
+ const buttons=[...root.querySelectorAll('button')]
+ buttons.forEach(b=>b.onclick=()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='false'))
+})
+</script>
+
+<template id="motion" data-x="2758" data-y="234" data-name="Motion · 대형 링크와 물결 밑줄" data-w="600">
+<style>
+:host{display:block;position:relative;background:var(--taste-ground);padding:28px 36px 40px;color:var(--taste-ink)}
+button{cursor:pointer;background:none;border:0;color:inherit;padding:0}
+.link{position:relative;display:block;font:400 128px/128px var(--taste-sans);padding-bottom:38px;overflow:hidden}
+.link:before{content:attr(data-label);position:absolute;inset:0;color:transparent;background:linear-gradient(90deg,#a467d5,#d8719d 25%,#e3a27e) text;opacity:0;transition:opacity .15s ease-in-out}
+.link:is(:hover,:focus-visible,[aria-pressed=true]):before{opacity:1}
+.link:active{opacity:.78}
+button:focus-visible{outline:2px solid;outline-offset:4px}
+svg{position:absolute;bottom:0;left:0;width:100%;height:28px;opacity:0;transition:opacity .15s ease-in-out}
+.link:is(:hover,:focus-visible,[aria-pressed=true]) svg{opacity:1}
+path{animation:wave 1.75s linear infinite}
+@keyframes wave{to{transform:translateX(-124px)}}
+.pause{position:absolute;bottom:14px;right:20px;font:600 14px/20px var(--taste-sans);border-radius:8px;padding:4px 12px}
+.pause:hover{background:#fae9ec}.pause:active{color:var(--taste-accent)}
+@media(prefers-reduced-motion:reduce){path{animation:none}svg,.link:before{transition:none}.pause{display:none}}
+</style>
+<button class="link" aria-pressed="true" data-label="Library">Library<svg aria-hidden="true"><defs><linearGradient id="wave"><stop stop-color="#8a5aea"/><stop offset=".52" stop-color="#e0749d"/><stop offset="1" stop-color="#ffb18a"/></linearGradient></defs>
+<path d="M-4 14 q31 -19 62 0 t62 0 t62 0 t62 0 t62 0 t62 0 t62 0 t62 0 t62 0 t62 0 t62 0 " fill="none" stroke="url(#wave)" stroke-width="8"/></svg></button>
+<button class="pause">Pause</button>
+</template>
+<script>
+taste.setup('motion',root=>{
+ const link=root.querySelector('.link'),b=root.querySelector('.pause'),wave=root.querySelector('path')
+ link.onclick=()=>link.setAttribute('aria-pressed',link.getAttribute('aria-pressed')==='false')
+ b.onclick=()=>{
+   const paused=wave.style.animationPlayState!=='paused'
+   wave.style.animationPlayState=paused?'paused':'running'
+   b.textContent=paused?'Play':'Pause'
+ }
+})
+</script>
+<template id="feature" data-x="812" data-y="1160" data-name="Article · 흑백에서 컬러로" data-w="560">
+<style>
+:host{display:block;padding:32px;background:radial-gradient(ellipse at top right,#f2f1fa,transparent 57%),var(--taste-ground)}
+button{display:block;background:none;border:none;cursor:pointer;width:100%;padding:0;text-align:left;color:var(--taste-ink);font:400 16px/22px var(--taste-sans)}
+button:focus-visible{outline:2px solid;outline-offset:6px}
+.cover{display:block;border-radius:24px;overflow:hidden;background:white;box-shadow:var(--taste-shadow);transition:box-shadow .2s linear}
+.art{display:block;position:relative;isolation:isolate;height:322px;overflow:hidden;background:radial-gradient(ellipse at 70% 25%,#fff,transparent 50%),linear-gradient(155deg,#dcd9f2,#eef7ff 50%,#b6c8ea);opacity:.5;filter:grayscale(1) brightness(.95);clip-path:inset(0 round 24px);transition:filter .2s linear,clip-path .2s linear}
+.art:before{content:"";position:absolute;inset:0 0 50%;background:repeating-linear-gradient(90deg,#ffffff44 0 13px,#65608b22 14px,#fff9 15px);transform:skewY(-9deg);transform-origin:left;box-shadow:0 4px 22px #51528826}
+i{display:block;position:absolute}
+.ring{width:364px;height:224px;left:42px;top:49px;border:38px solid #8472fa;border-bottom-color:#fea470;border-left-color:#efaaff;border-radius:50%;transform:rotate(-18deg) scaleY(.69);box-shadow:inset 0 12px 4px #4c4296a6,0 19px 0 #615ad0,0 33px 26px #5e579753}
+.panel{position:absolute;top:36px;left:131px;width:176px;height:255px;border-radius:22px;padding:14px;background:linear-gradient(130deg,white,#f8f8ff);transform:rotate(-15deg) skewX(12deg);box-shadow:0 0 0 2px #fff,0 0 0 3px #d4d1e2,0 6px 0 2px #acaac9,0 20px 26px #39346549}
+.panel:before{content:"";display:block;width:28%;height:5px;background:#b5b8ce;border-radius:12px;margin:0 auto 15px}
+.panel svg{display:block;width:100%;border-radius:12px;background:linear-gradient(140deg,#6763fc,#9897fc)}
+.panel span{display:flex;align-items:center;gap:8px;margin:8px 0;height:30px;color:#393955;font:600 11px/14px var(--taste-sans);border-bottom:1px solid #edeef6}
+.panel b{width:19px;height:19px;border-radius:6px;background:linear-gradient(130deg,#fff4ba,#ff8849)}
+.panel span:nth-of-type(2) b{background:linear-gradient(130deg,#81feec,#329fed)}
+.panel span:last-child b{background:linear-gradient(130deg,#ffa5fd,#8c64e1)}
+.orb{width:92px;height:92px;right:28px;top:40px;border-radius:50%;background:radial-gradient(circle at 32% 23%,#fff,#ffd7b1 12%,#ff915c 44%,#e65d69 70%,#ffd988);box-shadow:0 32px 22px -8px #683eae44}
+.small{width:56px;height:56px;left:35px;top:219px;background:radial-gradient(circle at 36% 22%,white,#9ce9ff 10%,#6682ff 52%,#604ab4 75%,#e09af2)}
+strong{display:block;margin:16px 0 10px;font:600 24px/32px var(--taste-sans);transition:color .2s linear}
+button:is(:hover,:focus-visible,[aria-pressed=true]) .cover{background:var(--taste-spectrum);box-shadow:var(--taste-raised)}
+button:is(:hover,:focus-visible,[aria-pressed=true]) .art{filter:none;opacity:1;clip-path:inset(3px round 22px)}
+button:is(:hover,:focus-visible,[aria-pressed=true]) strong{color:var(--taste-accent)}
+button:active .cover{box-shadow:var(--taste-shadow)}
+@media(prefers-reduced-motion:reduce){strong,.cover,.art{transition:none}}
+</style>
+<button type="button" aria-pressed="false">
+<span class="cover"><span class="art" aria-hidden="true"><i class="ring"></i><i class="orb"></i>
+<span class="panel"><svg viewBox="0 0 176 91"><path d="M0 63Q28 30 59 51T119 36T180 30V91H0" fill="#df9dfc"/><path d="M0 73Q20 40 63 67T135 47T180 40V91H0" fill="#ffbd8c"/><circle cx="133" cy="22" r="11" fill="#ffefbb"/></svg>
+<span><b></b>Morning light</span><span><b></b>Coastal breeze</span><span><b></b>After sunset</span></span><i class="orb small"></i></span></span>
+<strong>A day in color</strong>See how the light outside can shape the colors on a screen.
+</button>
+</template>
+<script>
+taste.setup('feature',root=>{
+ const b=root.querySelector('button')
+ b.onclick=()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='false')
+})
+</script>
+
+<template id="application" data-x="2758" data-y="864" data-name="Application · AI 뉴스 읽기 목록" data-w="600">
+<style>
+:host{display:block;background:radial-gradient(ellipse at 81% 114%,#192832,transparent 58%),radial-gradient(ellipse at 25% 102%,#251d1d,transparent 66%),#1f1f1f;color:white;padding:40px 48px;font:400 16px/22px var(--taste-sans);word-break:keep-all}
+article{padding:32px;background:#292929;border-radius:var(--taste-radius);box-shadow:var(--taste-shadow)}
+header{display:flex;gap:22px;align-items:center}
+.icon{flex:none;display:grid;place-items:center;border-radius:50%;width:72px;height:72px;background:linear-gradient(#292929 0 0) padding-box,linear-gradient(135deg,#537def,#98c3ff,#da9ab4) border-box;border:4px solid transparent;box-sizing:border-box}
+h2{font:600 24px/32px var(--taste-sans);margin:0 0 6px}p{margin:0;color:#adadad}
+section{margin-top:24px;border-top:1px solid #3d3d3d}
+label{display:flex;align-items:center;justify-content:space-between;cursor:pointer;min-height:52px;font:400 14px/20px var(--taste-sans);border-bottom:1px solid #3d3d3d}
+input{appearance:none;display:grid;align-items:center;cursor:pointer;margin:0;width:30px;height:18px;border:2px solid #fff;border-radius:20px;padding-left:3px}
+input:before{content:"";width:9px;height:9px;border-radius:50%;background:white;transition:transform .3s ease-in}
+input:checked{background:white}input:checked:before{background:#292929;transform:translateX(12px)}
+label:hover{color:#db7488}input:active{opacity:.75}
+footer{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:24px}
+output{color:#db7488;font:400 14px/20px var(--taste-sans)}
+button{background:white;border:1px solid transparent;border-radius:12px;padding:5px 12px;font:600 14px/20px var(--taste-sans);color:#292929;cursor:pointer;transition:background .1s var(--taste-ease)}
+button:hover{background:#ebebeb}button:active{background:#adadad}
+:focus-visible{outline:2px solid white;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){button,input:before{transition:none}}
+</style>
+<article>
+<header><span class="icon"><svg width="38" height="38" viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 5h22v28l-11-7-11 7Z"/><path d="M13 12h12m-12 5h8"/></svg></span>
+<div><h2>AI 뉴스 읽기 목록</h2><p>이번 주에 읽을 주제를 골라 보세요.</p></div></header>
+<section>
+<label>새로 나온 모델과 도구<input type="checkbox" role="switch" checked></label>
+<label>업무에 적용한 사례<input type="checkbox" role="switch" checked></label>
+<label>세미나와 워크숍<input type="checkbox" role="switch"></label>
+</section>
+<footer><output aria-live="polite">주제 2개 선택</output><button type="button">이 기기에 저장</button></footer>
+</article>
+</template>
+<script>
+taste.setup('application',root=>{
+ const key='taste-reading-topics-v1',items=[...root.querySelectorAll('input')],out=root.querySelector('output')
+ function show(){out.value='주제 '+items.filter(i=>i.checked).length+'개 선택'}
+ try{
+   const saved=JSON.parse(localStorage.getItem(key))
+   if(Array.isArray(saved))items.forEach((i,n)=>i.checked=!!saved[n])
+ }catch{}
+ show()
+ items.forEach(i=>i.onchange=show)
+ root.querySelector('button').onclick=()=>{
+   try{localStorage.setItem(key,JSON.stringify(items.map(i=>i.checked)));out.value='읽기 목록을 저장했습니다.'}
+   catch{out.value='브라우저에서 저장을 허용해 주세요.'}
+ }
+})
+</script>
+<template id="phone" data-x="1464" data-y="1160" data-name="Layout · 모바일 한 열" data-w="390">
+<style>
+:host{display:grid;gap:32px;padding:32px;background:radial-gradient(ellipse at 74% 120%,#192832,transparent 55%),linear-gradient(#1f1f1f 50%,#242424)}
+button{display:flex;align-items:center;gap:34px;background:#292929;text-align:left;cursor:pointer;color:white;padding:32px;border:0;border-radius:var(--taste-radius);box-shadow:var(--taste-shadow);transition:box-shadow .3s ease-in-out}
+button:hover{box-shadow:var(--taste-raised),inset 0 0 0 2px #db7488}button:active,button[aria-pressed=true]{box-shadow:inset 0 0 0 2px white}
+button:focus-visible{outline:2px solid white;outline-offset:4px}
+span{font:400 16px/22px var(--taste-sans);color:#db7488}
+strong{display:block;color:white;font:600 24px/32px var(--taste-sans);margin-bottom:6px}
+i{display:grid;place-items:center;width:74px;height:74px;margin:7px;border-radius:10px;background:radial-gradient(ellipse at 8% 100%,#41969b,transparent 48%),#444}
+i:before{content:"";box-sizing:border-box;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 20%,white,#d2e7ff 12%,#8c9aff 42%,#705bb8 72%,#ff9ee4);box-shadow:0 5px 8px #16161655}
+button+button i:before{transform:rotate(36deg);border-radius:13px;background:linear-gradient(110deg,#fc9288,#ffd76e 44%,#f8647b);box-shadow:inset 2px 3px 4px #fff9,inset -3px -3px 4px #9c374e80,0 4px 6px #0005}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+</style>
+<button aria-pressed="false"><i></i><span><strong>Light</strong>See studies →</span></button>
+<button aria-pressed="false"><i></i><span><strong>Shape</strong>View objects →</span></button>
+</template>
+<script>
+taste.setup('phone',root=>root.querySelectorAll('button').forEach(b=>b.onclick=()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='false')))
+</script>
+</body>
+</html
