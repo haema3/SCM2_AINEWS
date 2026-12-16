@@ -143,15 +143,12 @@ html:has(dialog[open]) { overflow:hidden }
 .intro { display:inline-flex; align-items:center; gap:24px; font:500 16px/1.5 var(--font); margin-top:26px; padding:6px 0; border-bottom:1px solid; transition:opacity .25s var(--taste-ease) }
 .intro:hover { opacity:.67 }
 .intro .icon { transform:rotate(-35deg); width:20px; height:20px }
-.dispatch-print { position:relative; display:block; aspect-ratio:760/560; color:var(--ink) }
-.flight { pointer-events:none; position:absolute; inset:0; overflow:visible; width:100%; height:100% }
-.paper-cut { fill:#c5daf4 }
-[data-theme=dark] .paper-cut { fill:#637d9f }
-.dispatch-print .art { position:absolute; width:87%; left:8%; top:9%; height:auto; pointer-events:none }
-[data-motion=on] .flight #route { animation:airmail 18s linear infinite }
-[data-motion=on] .dispatch-print .art { animation:soar 8s ease-in-out infinite }
-@keyframes airmail { to { stroke-dashoffset:-100 } }
-@keyframes soar { 0%,100% { transform:translateY(0) } 50% { transform:translateY(-2.4%) } }
+.dispatch-print { display:grid; place-items:center; aspect-ratio:760/560 }
+.dispatch-print .art { width:88%; height:auto; pointer-events:none }
+@media(hover:hover) {
+  [data-motion=on] .dispatch-print .art { transition:transform .4s var(--taste-ease) }
+  [data-motion=on] .dispatch-print:hover .art { transform:scale(1.025) }
+}
 [data-motion=off] .brief-cover { transition:none }
 @media(max-width:1100px) {
   .dispatch-copy { padding-left:3% }

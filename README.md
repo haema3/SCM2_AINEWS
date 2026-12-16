@@ -48,7 +48,7 @@ permalink: /posts/new-post/
 
 [Microsoft Design 추출 캔버스](taste/microsoft-design/index.html)의 타이포그래피, 메뉴, 장식과 그리드를 적용했습니다. 세부 수치와 표지 제작 기록은 [DESIGN.md](DESIGN.md)에 있습니다.
 
-- `scripts/templates.mjs`에서 홈과 하위 페이지를 생성합니다. 월간 표지의 종이 제비 또는 읽기 링크를 누르면 최신 브리프를 읽을 수 있습니다. AI 행사와 아카이브는 상단 메뉴에서 열 수 있습니다.
+- `scripts/templates.mjs`에서 홈과 하위 페이지를 생성합니다. 월간 표지의 타자기 또는 읽기 링크를 누르면 최신 브리프를 읽을 수 있습니다. AI 행사와 아카이브는 상단 메뉴에서 열 수 있습니다.
 - `assets/css/m3/tokens.css`에 색상과 로컬 서체, `assets/css/styles.css`에 화면 배치와 컴포넌트 스타일을 정의합니다.
 - `assets/js/main.js`에서 검색, 필터, 저장, 보기 방식, 목차와 모바일 메뉴를 관리합니다. 기본은 라이트 테마이며 선택한 테마와 보기 방식은 각각 `scm-theme`, `scm-layout` 키로 이 브라우저에 저장합니다.
 

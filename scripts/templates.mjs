@@ -132,12 +132,7 @@ ${body}
         <a class="intro" href="${url(latest.permalink)}">${Number(month(latest))}월호 읽기 ${icon('arrow')}</a>
       </div>
       <a class="dispatch-print" href="${url(latest.permalink)}" aria-label="${e(displayTitle(latest))} 읽기" tabindex="-1">
-        <svg viewBox="0 0 760 560" aria-hidden="true" class="flight">
-          <path class="paper-cut" transform="rotate(-12 458 265)" d="M278 69H636V458L619 455L601 461L576 456L563 459L527 455L505 462L488 459L468 463L442 457L430 459L413 456L387 462L371 457L336 461L312 455L294 459L278 457Z"/>
-          <path id="route" d="M-46 405C64 401 235 279 188 226C138 170 31 391 253 434S701 350 773 124" fill="none" stroke="currentColor" stroke-width="1.1" stroke-dasharray="4 6"/>
-          <circle cx="86" cy="366" r="5" fill="currentColor" class="flight-point"/>
-        </svg>
-        <img class="art" src="${url('/assets/art/swallow.webp')}" width="1536" height="1024" alt="" fetchpriority="high">
+        <img class="art" src="${url('/assets/art/typewriter.webp')}" width="1536" height="1024" alt="" fetchpriority="high">
       </a>
     </section>`;
   }

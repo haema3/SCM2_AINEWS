@@ -5,9 +5,9 @@
 ## 첫 화면
 
 - [제호](assets/brand-mark.svg)는 접힌 종이를 나타내는 단색 기호와 Lora로 조판한 SCM2 AI News로 구성합니다. [파비콘](assets/favicon.svg)과 [홈 화면 아이콘](assets/brand-mark.png)에도 같은 기호를 씁니다.
-- **AI in Review**는 최근 발행월과 이번 호의 질문을 왼쪽에, 신문지를 접은 제비와 하늘색 종이 조각을 오른쪽에 배치합니다. 모바일은 발행월, 제호, 삽화, 질문, 읽기 링크 순서입니다.
-- 제비와 읽기 링크를 누르면 최신 호로 이동합니다. [홈 템플릿](scripts/templates.mjs)의 `hero()`는 2026년 11월호에 별도의 질문을 표시합니다. 다른 호가 발행되면 해당 글의 설명을 사용합니다.
-- Motion을 끄거나 운영체제의 동작 줄이기를 설정하면 제비와 점선의 움직임이 멈춥니다.
+- **AI in Review**는 최근 발행월과 이번 호의 질문을 왼쪽에, 주황색 타자기에서 색색의 종이가 펼쳐지는 삽화를 오른쪽에 배치합니다. 모바일은 발행월, 제호, 삽화, 질문, 읽기 링크 순서입니다.
+- 타자기 삽화나 읽기 링크를 누르면 최신 호로 이동합니다. [홈 템플릿](scripts/templates.mjs)의 `hero()`는 2026년 11월호에 별도의 질문을 표시합니다. 다른 호가 발행되면 해당 글의 설명을 사용합니다.
+- 타자기 위에 포인터를 올리면 삽화가 살짝 확대됩니다. Motion을 끄거나 운영체제의 동작 줄이기를 설정하면 확대 효과가 사라집니다.
 - 한글 기사와 인터페이스에는 Pretendard와 시스템 한글 글꼴을 사용합니다. 영문은 Lora와 Open Sans를 [로컬](assets/font)에서 제공합니다.
 
 ## 배치와 간격
@@ -26,9 +26,10 @@
 
 ## 히어로 삽화
 
-내장 이미지 생성 도구로 [신문지 제비](assets/art/swallow.webp)를 제작했습니다. 투명 배경을 유지한 1536 × 1024 WebP입니다. 종이 조각과 점선은 템플릿에서 SVG로 그립니다.
+내장 이미지 생성 도구로 시안 17번을 참고해 [타자기 삽화](assets/art/typewriter.webp)를 제작했습니다. 투명 배경을 유지한 1536 × 1024 WebP입니다.
 
-> Create ONE extraordinary photorealistic handmade paper sculpture as an isolated cutout on a TRANSPARENT background. Landscape 3:2 format. A single large, graceful ORIGAMI SWALLOW bird soaring dynamically in profile towards the upper RIGHT. Dramatic three-quarter view from slightly below. The sharp beak at right points slightly upward, two long crisp swept-back angular wings, one sweeps UP toward upper middle, the other sweeps toward the viewer to the left, elegant pointed forked swallow tail streams toward the lower left. It must have an instantly clear flying bird silhouette, never a crane with a long neck. The ingenious sculpture is folded out of a vintage cream newspaper with delicate miniature black serif print columns, with rich saturated ultramarine cobalt blue ink on several folded facets and deep black ink on the wing tips. Warm unprinted ivory head, one tiny black dot eye, perfectly crisp origami creases, prominent large folds. Exquisitely detailed cut paper fibers, subtle vintage halftone pattern, tactile shadows at folds. The tiny newsprint is merely texture, not legible headings. A bold and refined visual metaphor for news in flight. Premium Japanese and Swiss art direction for a contemporary design magazine, museum quality paper craft, soft natural studio light coming from top left. Subject entirely in frame, fills 88 percent, comfortable clear margins on all sides. Must be a single physical paper bird. NO background design or scene. Absolutely no extra objects, no sun, no circles, no typography overlays, no logos, no watermarks, no separate shadows on the background, no people. Transparent around the entire bird.
+> Create one high resolution landscape 3:2 editorial hero illustration with true transparent background, a faithful full-sized new version of ONLY choice 17, the BOTTOM LEFT illustration of the supplied contact sheet. The reference sheet is for the visual style, composition, and materials of panel 17 only. Output a single isolated artwork of the orange typewriter and the fan of paper from 17. NO grid, NO number, no annotations, no text, no logos.
+Recreate that delightful design in a refined tactile photorealistic miniature still life with a subtle vintage print grain. On the lower LEFT sits a substantial tangerine orange retro mechanical typewriter, gorgeous midcentury enamel metal body with rounded corners, fine silver levers, black platen, deep black key bed with staggered rows of small round ivory keys. Three-quarter front view, slightly from above, angled a little to the right with the keyboard projecting toward the bottom right, like the reference. Exquisite convincing details. The typewriter occupies about 58 percent of total image width. A thick stack of blank warm cream paper feeds from the platen, rises upward in an elegant arched curl, twisting and fanning outward into a spectacular rainbow of individual broad paper strips across the upper RIGHT. Exactly the gestural shape of the reference: one tight sweeping curved fold that opens out into a generous flared fan of separate curling paper pages, each bending up or down with a crisp cut tip, spaced with air between them, suspended in midair. Bright saffron yellow, fresh green, turquoise, rich azure blue, violet, pink, orange, coral and ivory in order from top to bottom. Visible cut edges, paper fibers, satisfying shadows between the layers and a flowing rhythm. Keep the rainbow pages as prominent and vibrant as the typewriter. Crisp, sophisticated editorial art direction. Soft directional studio light, subtle feathered contact shadow right underneath the machine. A unified and dramatic lower-left to upper-right diagonal composition. Fill the landscape frame as much as possible with the complete silhouette while allowing a small safe margin on all sides, nothing cropped. No other objects or decoration, no added shapes. All open space around subject and gaps between pages completely transparent.
 
 ## 월별 표지
 
