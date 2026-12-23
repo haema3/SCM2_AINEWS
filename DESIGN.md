@@ -1,41 +1,27 @@
 # SCM2 AI News 디자인 가이드
 
-[Microsoft Design 추출 캔버스](taste/microsoft-design/index.html)의 Header, Mobile, Article을 기준으로 구성했습니다. 첫 화면은 밝은 바탕과 세리프 활자를 살려 SCM2만의 월간 표지로 만들었습니다. 원본 사진이나 문구는 사이트에 넣지 않았습니다.
+[참고 영상](https://www.threads.com/@faizanless/post/DhQIdGVDhYH)의 여행 대시보드에서 둥근 색상 카드, 숫자 표시판, 흰 재단선이 있는 스티커를 가져와 월간 뉴스에 맞게 구성했습니다.
 
-## 첫 화면
+## 스티커와 색상
 
-- [제호](assets/brand-mark.svg)는 접힌 종이를 나타내는 단색 기호와 Lora로 조판한 SCM2 AI News로 구성합니다. [파비콘](assets/favicon.svg)과 [홈 화면 아이콘](assets/brand-mark.png)에도 같은 기호를 씁니다.
-- **AI in Review**는 최근 발행월과 이번 호의 질문을 왼쪽에, 주황색 타자기에서 색색의 종이가 펼쳐지는 삽화를 오른쪽에 배치합니다. 모바일은 발행월, 제호, 삽화, 질문, 읽기 링크 순서입니다.
-- 타자기 삽화나 읽기 링크를 누르면 최신 호로 이동합니다. [홈 템플릿](scripts/templates.mjs)의 `hero()`는 2026년 11월호에 별도의 질문을 표시합니다. 다른 호가 발행되면 해당 글의 설명을 사용합니다.
-- 타자기 위에 포인터를 올리면 삽화가 살짝 확대됩니다. Motion을 끄거나 운영체제의 동작 줄이기를 설정하면 확대 효과가 사라집니다.
-- 한글 기사와 인터페이스에는 Pretendard와 시스템 한글 글꼴을 사용합니다. 영문은 Lora와 Open Sans를 [로컬](assets/font)에서 제공합니다.
+- [SVG 스티커](assets/art)는 짙은 남색 윤곽선과 흰 테두리를 사용합니다. 그림자는 [스타일시트](assets/css/styles.css)의 .sticker에서 조정합니다. 같은 링크 안의 글자가 기능을 설명하므로 장식 이미지의 alt는 비웁니다.
+- 홈의 파란 파도 위에는 AI 모자를 쓴 아기 물범 기자가 서핑합니다. 발행월, 제목, 소개, 삽화가 하나의 최신 호 링크입니다. 노란 달력은 행사, 분홍색 바탕의 돋보기는 주제 탐색, 폴더는 아카이브로 연결됩니다.
+- [템플릿](scripts/templates.mjs)의 issueArt는 1월부터 12월까지 목록과 기사 제목에 쓰이는 스티커 이름입니다. 기사 제목 아래에는 대형 표지 없이 목차와 본문을 배치합니다.
+- 본문과 제목은 Pretendard를 사용합니다. 다크 모드에서도 밝은 색상 카드 위에는 짙은 글자를 놓습니다. Motion이 꺼져 있거나 운영체제에서 동작 줄이기를 요청하면 스티커는 움직이지 않습니다.
 
-## 배치와 간격
+## 화면 구성
 
-| 요소 | 기준 |
-| --- | --- |
-| 색 | 라이트 배경 #fafafa, 글자 #2e2e2e, 요약 #666666. 다크 모드에서는 배경과 글자 색을 바꾸고 요약에는 #b3b3b3을 사용합니다. |
-| 공통 헤더 | 로고 기호 16px, 제호 17/20px, 메뉴 글자 14/20px. 데스크톱에서는 로고, 메뉴, 도구 버튼의 클릭 영역을 높이 40px로 맞추고 한 줄에 가운데 정렬합니다. |
-| 데스크톱 헤더 | 1440px 기준 좌우 여백 약 48px, 높이 108px, 가운데 메뉴 폭 432px입니다. |
-| 모바일 헤더 | 960px 이하에서는 높이 53px입니다. 제호는 가운데에 두고 오른쪽에서 메뉴를 엽니다. |
-| 월간 표지 | 741px 이상에서 본문과 삽화를 45대55로 나눕니다. 740px 이하에서는 한 열로 구성합니다. |
-| 월간 브리프 | 961px 이상 3열, 621~960px 2열, 620px 이하 1열입니다. 큰 화면의 열 간격은 화면 폭의 3.33%, 줄 간격은 96px입니다. |
-| 표지 | 16대9, 반경 5px. 표지와 제목 사이 24px, 요약 앞 8px, 메타데이터 앞 24px입니다. |
+- 콘텐츠 최대 폭은 1240px입니다. 960px 이하에서는 메뉴가 접히고 바로가기가 표지 아래로 이동합니다. 740px 이하에서는 아카이브가 한 줄 전체를 차지합니다.
+- 브리프 그리드는 961px 이상 3열, 621~960px 2열, 620px 이하 1열입니다. 모바일 목록 보기에서는 월 표기와 겹치지 않도록 썸네일에 스티커만 표시합니다.
 
-[토큰 파일](assets/css/m3/tokens.css)과 [스타일시트](assets/css/styles.css)에서 조정합니다.
-
-## 히어로 삽화
+## 이전 타자기 삽화 제작 기록
 
 내장 이미지 생성 도구로 시안 17번을 참고해 [타자기 삽화](assets/art/typewriter.webp)를 제작했습니다. 투명 배경을 유지한 1536 × 1024 WebP입니다.
 
 > Create one high resolution landscape 3:2 editorial hero illustration with true transparent background, a faithful full-sized new version of ONLY choice 17, the BOTTOM LEFT illustration of the supplied contact sheet. The reference sheet is for the visual style, composition, and materials of panel 17 only. Output a single isolated artwork of the orange typewriter and the fan of paper from 17. NO grid, NO number, no annotations, no text, no logos.
 Recreate that delightful design in a refined tactile photorealistic miniature still life with a subtle vintage print grain. On the lower LEFT sits a substantial tangerine orange retro mechanical typewriter, gorgeous midcentury enamel metal body with rounded corners, fine silver levers, black platen, deep black key bed with staggered rows of small round ivory keys. Three-quarter front view, slightly from above, angled a little to the right with the keyboard projecting toward the bottom right, like the reference. Exquisite convincing details. The typewriter occupies about 58 percent of total image width. A thick stack of blank warm cream paper feeds from the platen, rises upward in an elegant arched curl, twisting and fanning outward into a spectacular rainbow of individual broad paper strips across the upper RIGHT. Exactly the gestural shape of the reference: one tight sweeping curved fold that opens out into a generous flared fan of separate curling paper pages, each bending up or down with a crisp cut tip, spaced with air between them, suspended in midair. Bright saffron yellow, fresh green, turquoise, rich azure blue, violet, pink, orange, coral and ivory in order from top to bottom. Visible cut edges, paper fibers, satisfying shadows between the layers and a flowing rhythm. Keep the rainbow pages as prominent and vibrant as the typewriter. Crisp, sophisticated editorial art direction. Soft directional studio light, subtle feathered contact shadow right underneath the machine. A unified and dramatic lower-left to upper-right diagonal composition. Fill the landscape frame as much as possible with the complete silhouette while allowing a small safe margin on all sides, nothing cropped. No other objects or decoration, no added shapes. All open space around subject and gaps between pages completely transparent.
 
-## 월별 표지
-
-내장 이미지 생성 도구로 제작한 [월호 표지](assets/art)는 1672 × 941 WebP입니다. 새 호를 발행할 때는 [템플릿](scripts/templates.mjs)의 `issueCovers`에 발행 연월과 이미지 이름을 추가합니다.
-
-## 월별 표지 프롬프트
+## 이전 월별 표지 프롬프트
 
 각 월의 문장 뒤에 아래 공통 문장을 덧붙였습니다.
 

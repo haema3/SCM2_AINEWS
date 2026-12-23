@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 80">
+  <defs>
+    <path id="stars" d="M29 18Q33 42 51 46 33 50 29 72 25 50 7 46 25 42 29 18ZM55 7Q57 17 65 20 57 22 55 33 53 22 45 20 53 17 55 7Z"/>
+  </defs>
+  <g stroke-linejoin="round">
+    <use href="#stars" stroke="white" stroke-width="12"/>
+    <use href="#stars" fill="#ffca28" stroke="#211d2d" stroke-width="3.6"/>
+    <path d="M29 39Q27 44 22 46" stroke="white" stroke-width="3" stroke-linecap="round" fill="none"/>
+  </g>
+</svg>

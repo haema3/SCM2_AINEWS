@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 136">
+  <defs>
+    <path id="pup" d="M27 73C9 61 23 26 54 25C81 23 96 44 89 65C99 47 115 48 109 68Q105 81 90 89C96 114 82 123 59 123C40 123 30 117 28 105C6 118 5 99 27 84Z"/>
+    <path id="cap" d="M28 38C29 9 79 5 87 39Q66 33 33 42C13 47 5 40 28 38Z"/>
+    <rect id="badge" x="40" y="10" width="34" height="21" rx="4" transform="rotate(-8 57 20)"/>
+    <path id="tie" d="M75 83Q99 83 108 98L97 97 98 107Q82 102 75 83Z"/>
+  </defs>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <g fill="white" stroke="white" stroke-width="14">
+      <use href="#pup"/><use href="#cap"/><use href="#badge"/><use href="#tie"/>
+    </g>
+    <g stroke="#211d2d" stroke-width="3.6" fill="#fffdf7">
+      <use href="#tie" fill="#ff613b"/>
+      <use href="#pup"/>
+      <path d="M32 99C32 117 61 121 74 108Q85 98 83 86L88 90C93 111 82 121 59 121Q33 121 30 105Z" fill="#c5e6f5" stroke="none"/>
+      <path d="M28 104l5-6m50-25 6-8" fill="none"/>
+      <path d="M27 74Q53 86 82 73L85 82Q57 97 26 83Z" fill="#ff6836"/>
+      <path d="M48 82l-1 5m9-5v5" stroke="white" stroke-width="2.6"/>
+      <g stroke="none">
+        <ellipse cx="32" cy="63" rx="7" ry="4" fill="#ff9eaa"/>
+        <ellipse cx="74" cy="62" rx="7" ry="4" fill="#ff9eaa"/>
+        <g fill="#211d2d">
+          <ellipse cx="37" cy="54" rx="4.4" ry="5.4"/>
+          <ellipse cx="67" cy="53" rx="4.4" ry="5.4"/>
+          <path d="M47 58C47 54 57 54 57 58Q52 65 47 58"/>
+        </g>
+        <circle cx="36" cy="52" r="1.5"/><circle cx="66" cy="51" r="1.5"/>
+      </g>
+      <path d="M52 60v3q-4 6-8 1m8-1q5 6 9 0M29 62l-12-2m13 6-11 3m57-8 12-3m-11 7 11 2" stroke-width="2.4" fill="none"/>
+      <use href="#cap" fill="#ff7837"/>
+      <path d="M28 38Q62 27 85 38" fill="none" stroke-width="3"/>
+      <use href="#badge" stroke-width="3"/>
+      <path transform="rotate(-8 57 20)" d="m48 25 4-10 4 10m-6-3h4m6-7h5m-2.5 0v10M60 25h5" stroke-width="2.6" fill="none"/>
+    </g>
+  </g>
+</svg>

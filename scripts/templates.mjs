@@ -32,7 +32,10 @@ export function createTemplates({ root, url, absoluteUrl, escapeHtml: e, slugify
     ? `${year(post)}년 ${Number(month(post))}월 AI 브리프`
     : post.title;
 
-  const brand = `<img src="${url('/assets/brand-mark.svg')}?v=4" alt="" width="24" height="24"><span>SCM2 AI News</span>`;
+  const sticker = name => `<img class="sticker ${name}" src="${url('/assets/art/'+name+'.svg')}" alt="">`;
+  const brand = `${sticker('reporter')}<span>SCM2 AI News</span>`;
+  const issueArt = ['planet','mail','bot','lens','plane','folder','calendar','planet','lens','mail','bot','reporter'];
+  const issueSticker = post => sticker(issueArt[Number(month(post))-1]);
   function layout({ title, description = siteDescription, body, type = 'website', robots = '' }) {
     return `<!doctype html>
 <html lang="ko" data-theme="light"><head>
@@ -90,21 +93,14 @@ ${body}
 <div class="toast" role="status" data-toast></div></body></html>`;
   }
 
-  // Each illustration belongs to a specific issue. Use the journal art for new issues.
-  const issueCovers = {
-    '2026-05': 'issue-5', '2026-06': 'issue-6', '2026-07': 'issue-7',
-    '2026-08': 'issue-8', '2026-09': 'issue-9', '2026-10': 'issue-10',
-    '2026-11': 'issue-11'
-  };
-  function cover(post, eager = false) {
-    const art = issueCovers[post.date.slice(0, 7)] ?? 'brief';
-    return `<img class="brief-cover" src="${url(`/assets/art/${art}.webp`)}" width="1280" height="720" alt="" loading="${eager?'eager':'lazy'}">`;
-  }
-  function card(post, index) {
+  function card(post) {
     const title = e(displayTitle(post));
     return `<article class="brief-card" data-brief-card data-month="${post.date.slice(0,7)}" data-date="${post.date.slice(0,10)}" data-post-id="${e(post.permalink)}">
       <a class="card-link" href="${url(post.permalink)}">
-        <div class="card-image">${cover(post,index<3)}</div>
+        <div class="card-image" aria-hidden="true">
+          <span>${new Date(post.date.slice(0,10)).toLocaleString('en',{month:'short',timeZone:'UTC'})}</span>
+          ${issueSticker(post)}
+        </div>
         <div class="card-copy">
           <h3>${title}</h3>
           <p>${e(post.description)}</p>
@@ -124,16 +120,29 @@ ${body}
     const lead = issue === '2026-11'
       ? '진료 문서부터 수학 난제까지, AI가 내놓은 답을 사람은 어떻게 검증할까요?'
       : latest.description;
+    const count = String(posts.length).padStart(2,'0');
     return `<section class="hero shell" aria-labelledby="dispatch-title">
-      <div class="dispatch-copy">
+      <a class="dispatch" href="${url(latest.permalink)}">
         <p class="dispatch-date" lang="en"><time datetime="${issue}">${date}</time>Monthly Brief</p>
-        <h1 id="dispatch-title" lang="en">AI in <em>Review</em></h1>
+        <h1 id="dispatch-title" lang="en">AI in Review</h1>
         <p class="dispatch-lead">${e(lead)}</p>
-        <a class="intro" href="${url(latest.permalink)}">${Number(month(latest))}월호 읽기 ${icon('arrow')}</a>
-      </div>
-      <a class="dispatch-print" href="${url(latest.permalink)}" aria-label="${e(displayTitle(latest))} 읽기" tabindex="-1">
-        <img class="art" src="${url('/assets/art/typewriter.webp')}" width="1536" height="1024" alt="" fetchpriority="high">
+        <span class="intro">${Number(month(latest))}월호 읽기 ${icon('arrow')}</span>
+        <svg class="waves" viewBox="0 0 800 160" preserveAspectRatio="none" aria-hidden="true">
+          <path fill="#80cafa" d="M0 124Q160 44 314 102T590 81T800 38V160H0Z"/>
+          <path fill="#479ff1" stroke="white" stroke-width="4" d="M-4 135Q95 85 232 120T470 106T715 80T810 62V170H-4Z"/>
+          <path fill="#2479db" stroke="white" stroke-width="4" d="M-4 145Q120 114 260 145T505 132T690 113T810 95V170H-4Z"/>
+          <path fill="none" stroke="white" stroke-width="4" stroke-linecap="round" d="M470 119l35-10m10-3 10-3m174 30 38-2m-355 7 13-3"/>
+        </svg>
+        <div class="surfer">${sticker('reporter')}<i></i></div>
+        ${sticker('plane')}${sticker('glint')}
       </a>
+      <nav class="shortcuts" aria-label="더 둘러보기">
+        <a href="${url('/events/')}"><strong>AI 행사</strong>${icon('arrow')}${sticker('calendar')}</a>
+        <a href="${url('/tags/')}"><strong>주제 탐색</strong>${icon('arrow')}${sticker('lens')}</a>
+        <a href="${url('/categories/')}">${sticker('folder')}<strong>월별 아카이브</strong>
+          <span class="counter" aria-label="${count}개 브리프">${[...count].map(n=>`<b>${n}</b>`).join('')}</span>${icon('arrow')}
+        </a>
+      </nav>
     </section>`;
   }
 
@@ -166,14 +175,14 @@ ${body}
 
   function rssBand() {
     return `<section class="rss-band shell">
-      <div><p class="eyebrow">RSS Feed</p><h2>새 브리프를 RSS로 받아보세요.</h2></div>
+      ${sticker('mail')}<div><p class="eyebrow">RSS Feed</p><h2>새 브리프를 RSS로 받아보세요.</h2></div>
       <a class="button" href="${url('/subscribe/')}">RSS 구독 안내 ${icon('arrow')}</a>
     </section>`;
   }
 
   function subscribePage(posts) {
     const body = `<main id="main-content" class="shell page-main">
-      <header class="page-heading"><p class="eyebrow">RSS Feed</p><h1>RSS 구독</h1>
+      <header class="page-heading">${sticker('mail')}<p class="eyebrow">RSS Feed</p><h1>RSS 구독</h1>
         <p>사용하는 RSS 리더에서 매달 새 브리프의 전문을 받아보세요.</p></header>
       <section class="subscribe-panel">
         <div><h2>구독 방법</h2><ol>
@@ -197,10 +206,6 @@ ${body}
     const body = `<main id="main-content" class="home-main">
       ${hero(posts)}
       <div class="shell">${browse(posts)}
-        <nav class="explore" aria-label="더 둘러보기">
-          ${[['events','calendar','AI 행사','컨퍼런스와 워크숍 일정'],['tags','spark','주제 탐색','관심 있는 키워드로 찾기'],['categories','book','월별 아카이브','지난 브리프 모아보기']].map(([href,symbol,label,desc])=>`
-            <a href="${url('/'+href+'/')}"><i>${icon(symbol)}</i><div><strong>${label}</strong><span>${desc}</span></div>${icon('arrow')}</a>`).join('')}
-        </nav>
       </div>${rssBand()}</main>`;
     return layout({title:'월간 AI 브리프',body});
   }
@@ -218,7 +223,7 @@ ${body}
       <p data-tag-empty hidden>일치하는 주제가 없습니다.</p>
     </section>`:'';
     return layout({title,description,body:`<main id="main-content" class="shell page-main">
-      <header class="page-heading"><p class="eyebrow">${isTag?'Topics':'Archive'}</p><h1>${e(title)}</h1><p>${e(description)}</p></header>
+      <header class="page-heading">${sticker(isTag?'lens':'folder')}<p class="eyebrow">${isTag?'Topics':'Archive'}</p><h1>${e(title)}</h1><p>${e(description)}</p></header>
       ${tagList}${browse(posts,isTag&&!index?'관련 브리프':'월간 브리프')}</main>`});
   }
 
@@ -236,7 +241,7 @@ ${body}
       <nav class="breadcrumb" aria-label="현재 위치"><a href="${url('/')}">AI 뉴스</a>${icon('chevron')}<a href="${url('/categories/')}">월별 브리프</a>${icon('chevron')}<span>${formatMonth(post.date)}</span></nav>
       <div class="article-layout">
         <article class="article">
-          <header class="article-heading">
+          <header class="article-heading">${issueSticker(post)}
             <p class="eyebrow">MONTHLY AI BRIEF · ${year(post)}.${month(post)}</p>
             <h1>${e(displayTitle(post))}</h1>
             <p class="article-lead">${e(post.description)}</p>
@@ -246,7 +251,6 @@ ${body}
               <button class="button button-small" data-copy-link type="button">${icon('copy')}링크 복사</button>
             </div>
           </header>
-          ${cover(post,true)}
           ${toc ? `<details class="mobile-toc"><summary>이 브리프의 주요 내용</summary><ol>${toc}</ol></details>` : ''}
           <div class="prose">${articleHtml}</div>
           <div class="topic-cloud article-tags">${tags}</div>
@@ -257,7 +261,7 @@ ${body}
         </article>
         <aside class="article-aside">
           <div class="toc">
-            <p class="eyebrow">IN THIS BRIEF</p><h2>이번 호의 이야기</h2>
+            ${sticker('glint')}<p class="eyebrow">IN THIS BRIEF</p><h2>이번 호의 이야기</h2>
             ${toc ? `<ol>${toc}</ol>` : '<p>본문에서 전체 내용을 확인하세요.</p>'}
             <a class="text-link" href="${url('/categories/')}">전체 아카이브 ${icon('arrow')}</a>
           </div>
@@ -272,19 +276,19 @@ ${body}
   }
   function aboutPage() {
     return layout({ title: 'SCM2 AI News 소개', body: `<main id="main-content" class="shell page-main">
-      <header class="about-hero"><p class="eyebrow">About SCM2 AI News</p><h1>함께 읽는 <em>AI News</em></h1><p>SCM2 AI News는 모델·연구·정책·산업의 변화를<br>맥락과 함께 읽는 월간 AI 뉴스 브리프입니다.</p></header>
+      <header class="about-hero">${sticker('reporter')}<p class="eyebrow">About SCM2 AI News</p><h1>함께 읽는 <em>AI News</em></h1><p>SCM2 AI News는 모델·연구·정책·산업의 변화를<br>맥락과 함께 읽는 월간 AI 뉴스 브리프입니다.</p></header>
       <div class="about-principles">${[
         ['01', '변화를 고릅니다', '새 모델과 제품, 연구 결과, 산업 적용과 AI 거버넌스. 한 달 동안 무엇이 달라졌는지 함께 살펴봅니다.'],
         ['02', '맥락을 연결합니다', '발표와 수치 너머, 누가 영향을 받고 무엇을 더 확인해야 하는지 정리합니다. 사실과 해석을 구분하고 원문을 함께 남깁니다.'],
         ['03', '생각을 나눕니다', '새로운 기술을 우리 팀의 업무에 어떻게 활용할 수 있을지 질문을 던지고, 함께 시도해 볼 만한 실험을 제안합니다.']
-      ].map(([n,t,d])=>`<section><span>${n}</span><h2>${t}</h2><p>${d}</p></section>`).join('')}</div>
+      ].map(([n,t,d])=>`<section>${sticker(['lens','planet','mail'][Number(n)-1])}<span>${n}</span><h2>${t}</h2><p>${d}</p></section>`).join('')}</div>
       <section class="about-editorial prose"><p class="eyebrow">OUR EDITORIAL PRINCIPLES</p>
         <h2>뉴스를 검토하는 방법</h2><p>공식 발표와 원문을 우선 확인하고, 성능 수치와 도입 사례는 제공사의 조건을 함께 표시합니다. 확인되지 않은 주장은 단정하지 않고, 중요한 수정은 글에 변경 내용을 남깁니다.</p><a class="button button-primary" href="${url('/categories/')}">브리프 읽기 ${icon('arrow')}</a>
       </section>
     </main>${rssBand()}` });
   }
   function notFoundPage() {
-    return layout({ title: '페이지를 찾을 수 없습니다', robots: 'noindex', body: `<main id="main-content" class="shell empty-page"><span class="error-number">404</span><h1>페이지를 찾을 수 없습니다</h1><p>주소가 변경되었거나 아직 발행되지 않은 페이지입니다.</p><a class="button button-primary" href="${url('/')}">AI 뉴스로 돌아가기 ${icon('arrow')}</a></main>` });
+    return layout({ title: '페이지를 찾을 수 없습니다', robots: 'noindex', body: `<main id="main-content" class="shell empty-page">${sticker('planet')}<span class="error-number">404</span><h1>페이지를 찾을 수 없습니다</h1><p>주소가 변경되었거나 아직 발행되지 않은 페이지입니다.</p><a class="button button-primary" href="${url('/')}">AI 뉴스로 돌아가기 ${icon('arrow')}</a></main>` });
   }
   async function eventsPage() {
     const source = await readFile(path.join(root, 'content/events/event.md'), 'utf8');
@@ -302,7 +306,7 @@ ${body}
     const cards = events.map(item => {
       const type = item.type.startsWith('오프라인') ? 'offline' : item.type.startsWith('온라인') ? 'online' : 'other';
       return `<article class="event-card" data-event-card data-event-month="${item.month}" data-event-type="${type}">
-        <div class="event-date"><strong>${item.month.replace('-','.')}</strong>
+        <div class="event-date">${sticker(type==='online'?'planet':'calendar')}<strong>${item.month.replace('-','.')}</strong>
           <span>${icon(type==='online'?'globe':'calendar')}${e(item.type)}</span></div>
         <div class="event-details">
           <p>${e(item.host)}</p>
@@ -314,7 +318,7 @@ ${body}
     }).join('');
     return layout({title:'AI 행사',description:'AI·데이터·개발 커뮤니티의 행사와 컨퍼런스를 만나보세요.',body:`
       <main id="main-content" class="shell page-main">
-        <header class="page-heading"><p class="eyebrow">Events</p><h1>AI 행사</h1>
+        <header class="page-heading">${sticker('calendar')}<p class="eyebrow">Events</p><h1>AI 행사</h1>
           <p>AI와 데이터, 개발 커뮤니티의 행사입니다. 제목을 누르면 주최 측 안내가 열립니다.</p></header>
         <section class="events-section" data-events>
           <div class="browse-toolbar">
