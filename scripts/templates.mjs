@@ -9,6 +9,7 @@ export function createTemplates({ root, url, absoluteUrl, escapeHtml: e, slugify
     copy: '<rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/>',
     search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/>',
     arrow: '<path d="M5 12h14m-6-6 6 6-6 6"/>',
+    external: '<path d="M7 17 17 7M7 7h10v10"/>',
     chevron: '<path d="m9 5 7 7-7 7"/>',
     bookmark: '<path d="M6 4h12v17l-6-4-6 4z"/>',
     grid: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
@@ -26,6 +27,7 @@ export function createTemplates({ root, url, absoluteUrl, escapeHtml: e, slugify
   };
   const icon = (name, extra = '') => `<svg class="icon ${extra}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name] ?? icons.spark}</svg>`;
   const nav = [['news', '/', 'AI 뉴스'], ['events', '/events/', 'AI 행사'], ['archive', '/categories/', '아카이브'], ['topics', '/tags/', '주제 탐색'], ['about', '/about/', '소개']];
+  const cveWatchLink = 'href="https://haema3.github.io/cve-watch/" target="_blank" rel="noopener noreferrer"';
   const month = (post) => post.date.slice(5, 7);
   const year = (post) => post.date.slice(0, 4);
   const displayTitle = (post) => /^\d{2,4}년\s*\d{1,2}월\s*AI\s*News$/i.test(post.title)
@@ -61,6 +63,7 @@ ${robots ? `<meta name="robots" content="${robots}">` : ''}
     <div class="header-links" id="site-nav">
       <nav class="main-nav" aria-label="주요 메뉴">
         ${nav.map(([key,target,label]) => `<a href="${url(target)}" data-nav="${key}">${label}</a>`).join('')}
+        <a class="nav-cve" ${cveWatchLink}><span lang="en">CVE Watch</span>${icon('external')}<span class="sr-only"> (새 탭)</span></a>
         <button data-open-search aria-label="브리프 검색" title="브리프 검색 (/)" aria-haspopup="dialog">${icon('search')}검색</button>
       </nav>
       <div class="header-actions">
@@ -137,10 +140,15 @@ ${body}
         ${sticker('plane')}${sticker('glint')}
       </a>
       <nav class="shortcuts" aria-label="더 둘러보기">
-        <a href="${url('/events/')}"><strong>AI 행사</strong>${icon('arrow')}${sticker('calendar')}</a>
-        <a href="${url('/tags/')}"><strong>주제 탐색</strong>${icon('arrow')}${sticker('lens')}</a>
-        <a href="${url('/categories/')}">${sticker('folder')}<strong>월별 아카이브</strong>
+        <a class="shortcut-tile" href="${url('/events/')}"><strong>AI 행사</strong>${icon('arrow')}${sticker('calendar')}</a>
+        <a class="shortcut-tile shortcut-topics" href="${url('/tags/')}"><strong>주제 탐색</strong>${icon('arrow')}${sticker('lens')}</a>
+        <a class="shortcut-archive" href="${url('/categories/')}">${sticker('folder')}<strong>월별 아카이브</strong>
           <span class="counter" aria-label="${count}개 브리프">${[...count].map(n=>`<b>${n}</b>`).join('')}</span>${icon('arrow')}
+        </a>
+        <a class="shortcut-cve" ${cveWatchLink}>
+          ${sticker('vulnerability')}
+          <span class="cve-copy"><strong lang="en">CVE Watch</strong><span>보안 취약점 검색</span></span>
+          ${icon('external', 'cve-external')}<span class="sr-only"> (새 탭)</span>
         </a>
       </nav>
     </section>`;
