@@ -35,7 +35,30 @@ export function createTemplates({ root, url, absoluteUrl, escapeHtml: e, slugify
     : post.title;
 
   const sticker = name => `<img class="sticker ${name}" src="${url('/assets/art/'+name+'.svg')}" alt="">`;
-  const brand = `${sticker('reporter')}<span>SCM2 AI News</span>`;
+  const brandMark = `<svg class="brand-mark" viewBox="-1 -1 66 66" aria-hidden="true">
+    <g stroke-linejoin="round" stroke-linecap="round">
+      <g fill="#fff" stroke="#fff" stroke-width="6.6">
+        <rect x="16" y="12" width="34" height="39" rx="8" transform="rotate(11 33 31.5)"/>
+        <rect x="9" y="15" width="37" height="40" rx="8.5" transform="rotate(-6 27.5 35)"/>
+      </g>
+      <rect x="16" y="12" width="34" height="39" rx="8" transform="rotate(11 33 31.5)" fill="#ffda65" stroke="#191824" stroke-width="2.7"/>
+      <g transform="rotate(-6 27.5 35)">
+        <rect x="9" y="15" width="37" height="40" rx="8.5" fill="#fffdf7"/>
+        <path d="M9 23.5A8.5 8.5 0 0 1 17.5 15h20A8.5 8.5 0 0 1 46 23.5v3H9Z" fill="#ff783c"/>
+        <path d="M15 19.8h10" stroke="#ffd4bc" stroke-width="2.6" opacity=".9"/>
+        <path d="M9 26.5h37" stroke="#191824" stroke-width="2.6"/>
+        <rect x="15" y="32" width="12.5" height="11" rx="2.8" fill="#63bdff" stroke="#191824" stroke-width="2.3"/>
+        <path d="M18.2 35.4h3.6" stroke="#dff3ff" stroke-width="2" opacity=".9"/>
+        <path d="M31.5 34h8.5M31.5 40.5h8.5M15.5 48.5h24" stroke="#191824" stroke-width="3"/>
+        <rect x="9" y="15" width="37" height="40" rx="8.5" fill="none" stroke="#191824" stroke-width="2.7"/>
+      </g>
+      <g class="brand-spark">
+        <path d="M51 3.5Q52.8 11.4 59.5 13.2Q52.8 15 51 22.9Q49.2 15 42.5 13.2Q49.2 11.4 51 3.5Z" fill="#fff" stroke="#fff" stroke-width="6.4"/>
+        <path d="M51 3.5Q52.8 11.4 59.5 13.2Q52.8 15 51 22.9Q49.2 15 42.5 13.2Q49.2 11.4 51 3.5Z" fill="#ffca28" stroke="#191824" stroke-width="2.5"/>
+      </g>
+    </g>
+  </svg>`;
+  const brand = `${brandMark}<span class="brand-word"><span class="brand-scm">SCM2</span> <em class="brand-ai">AI</em> <span class="brand-news">News</span></span>`;
   const issueArt = ['planet','mail','bot','lens','plane','folder','calendar','planet','lens','mail','bot','reporter'];
   const issueSticker = post => sticker(issueArt[Number(month(post))-1]);
   function layout({ title, description = siteDescription, body, type = 'website', robots = '' }) {
