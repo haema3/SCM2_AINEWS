@@ -235,7 +235,7 @@ html:has(dialog[open]) { overflow:hidden }
 /* Long-form reading */
 .breadcrumb { display:flex; align-items:center; flex-wrap:wrap; gap:8px; padding:32px 0 0; font-size:14px; color:var(--secondary) }
 .breadcrumb .icon { width:13px }
-.article-layout { max-width:1180px; margin:54px auto 0; display:grid; grid-template-columns:minmax(0,780px) minmax(260px,1fr); gap:clamp(50px,7vw,110px) }
+.article-layout { margin:54px 0 0; display:grid; grid-template-columns:minmax(0,780px) minmax(260px,1fr); gap:clamp(50px,7vw,110px) }
 .article-heading h1 { font-size:clamp(40px,4vw,60px); margin:16px 0 }
 .article-lead { font-size:21px; color:var(--secondary); line-height:1.6; margin-bottom:24px }
 .article-meta span { display:inline-flex; align-items:center; gap:5px }
@@ -280,7 +280,7 @@ html:has(dialog[open]) { overflow:hidden }
 }
 @media(max-width:960px) {
   .brief-grid { grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:46px }
-  .article-layout { display:block; max-width:760px; margin-top:36px }
+  .article-layout { display:block; margin-top:36px }
   .article-aside { display:none }
   .mobile-toc { display:block; border-bottom:1px solid var(--line); padding:18px 0 }
   .mobile-toc summary { font-size:17px; font-weight:600; cursor:pointer }
